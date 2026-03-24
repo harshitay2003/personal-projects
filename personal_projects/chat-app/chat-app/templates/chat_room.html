@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Rooms</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #11cb9d, #2575fc); /* Gradient background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Container */
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 480px;
+            color: #333;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Title */
+        h1, h2 {
+            font-size: 24px;
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Rooms List */
+        .rooms-list {
+            margin-bottom: 40px;
+        }
+
+        .room-card {
+            background-color: #f1f1f1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .room-card a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .room-card:hover {
+            background-color: #3498db;
+            transform: scale(1.05);
+        }
+
+        .room-card:hover a {
+            color: #fff;
+        }
+
+        /* Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #f7f7f7;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+            background-color: #ffffff;
+        }
+
+        /* Error message */
+        #error_message {
+            color: red;
+            display: none;
+            font-size: 14px;
+        }
+
+        /* Button Styling */
+        button {
+            padding: 14px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+
+        /* Animation for Fade-in Effect */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <script>
+
+        /* Validate Room Name */
+        function validateRoomName() {
+            var roomName = document.getElementById("room_name").value;
+            var errorMessage = document.getElementById("error_message");
+
+            // if (roomName.length < 10 || roomName.length > 15) {
+            //     errorMessage.style.display = "block";
+            //     return false;
+            // } else {
+            //     errorMessage.style.display = "none";
+            //     return true;
+            // }
+            const roomNamePattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]+$/;
+    
+            // Validate username - check if not empty and contains at least one letter and one number
+            if (roomName.trim() === "" || !roomNamePattern.test(roomName)) {
+                document.getElementById("usernameError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("usernameError").style.display = "none";
+            }
+    
+        }
+    </script>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Available Rooms</h1>
+        <div class="rooms-list">
+            {% for room in rooms %}
+                <div class="room-card">
+                    <a href="{{ url_for('room', room_id=room[0]) }}">{{ room[1] }}</a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <h2>Create a New Room</h2>
+        <form method="POST" action="{{ url_for('create_room') }}" onsubmit="return validateRoomName()">
+            <div class="form-group">
+                <label for="room_name">Room Name:</label>
+                <input type="text" name="room_name" class="form-control" id="room_name" required maxlength="15">
+                <span id="error_message" class="error">Room name must be between 10 and 15 characters long.</span>
+            </div>
+            <button type="submit" class="btn-custom">Create Room</button>
+        </form>
+    </div>
+</body>
+</html>

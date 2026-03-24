@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="static/messenger.png" type="image/png">
+        <title>ChatSphere - Connect & Talk</title>
+        <!-- <title>Chat Interface</title> -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+        
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1E1E2E;
+        }
+        .main-container {
+            position: relative;
+            width: 1000px;
+            max-width: 100%;
+            height: calc(100vh - 40px);
+            background: #F8F9FA;
+            display: flex;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.4);
+            border-radius: 10px;
+        }
+        .left-container {
+            width: 30%;
+            background: #2A2D3E;
+            border-right: 2px solid #DDDDDD;
+            overflow-y: auto;
+            color: white;
+            padding: 10px;
+        }
+        .chat-list {
+            list-style: none;
+            padding: 0;
+        }
+        .chat-list li {
+            padding: 15px;
+            border-bottom: 1px solid #44475A;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .chat-list li:hover {
+            background: #4A90E2;
+        }
+        .right-container {
+            width: 70%;
+            background: #F8F9FA;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 15px;
+            background: #4A90E2;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .chat-box {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            color: #333;
+            text-align: center;
+        }
+        .chatbox-input {
+            display: flex;
+            align-items: center;
+            background: #E0E0E0;
+            padding: 10px;
+        }
+        .chatbox-input input {
+            flex-grow: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            outline: none;
+            margin-bottom:1%;
+            width: 69%;
+        }
+        .chatbox-input button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom:1%;
+        }
+        .send-request-btn {
+            background: #4A90E2;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+         .messages {
+            overflow-y: scroll;
+            flex-grow: 1;
+            margin-bottom: 20px;
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            max-width: 70%;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .sender {
+            background-color: #4A90E2;  
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .receiver {
+            background-color: #e1e1e1;  
+            color: #343a40;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .message-text {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 10px;
+            word-wrap: break-word;
+        }
+
+        .message-meta {
+            font-size: 0.8em;
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+        }
+
+        .sender .message-meta {
+            color: white;
+        }
+
+        .receiver .message-meta {
+            color: black;
+        }
+        .file-input {
+            display: none;
+        }
+        .file-label {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .transcription-button{
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .logout-button {
+            position: absolute;
+            top: 0.5%;
+            right: 10px;
+            background-color: #1E1E2E;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .logout-button:hover {
+            background-color: #feb47b;
+        }
+        .profile-container {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 2px solid #44475A;
+        }
+
+        .profile-picture {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #fff; 
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        .file-preview-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-profile-pic {
+            width: 40px;  
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="main-container">
+            <button class="logout-button" onclick="logoutAndReload()">Logout</button>
+            <div class="left-container">
+                <div class="profile-container">
+                    <img
+                        src="{{ url_for('static', filename= profile_pic.replace('static/', '')) if profile_pic else url_for('static', filename='profile_picture.webp') }}"
+                        alt="Profile Picture"
+                        onclick="edit_profile()"
+                        class="profile-picture"
+                        id="profile_picture"
+                    >
+                    <p class="profile-name">{{current_user}}</p>
+                </div>
+                <ul class="chat-list">
+                    {% for user in users %}
+                    <li onclick="startChat('{{ user.username }}', '{{ user.request_status }}','{{user.receiver_id}}','{{user.sender_id}}')">
+                        <div class="user-info">
+                            <img src="{{ url_for('static', filename=user.profile_picture.replace('static/', '')) if user.profile_picture else url_for('static', filename='profile_picture.webp') }}" alt="Profile Picture" class="chat-profile-pic">
+                            <span>{{ user.username }}</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="right-container">
+                <div class="header">Chat with
+                    <span id="chat-user"> &nbsp; Select a contact</span>
+                </div>
+                <div class="chat-box" id="chat-box"></div>
+                <div class="chatbox-input" style="display:none;" id="chatbox-input">
+                    <input type="text" id="messageInput" placeholder="Type a message...">
+                    <label for="fileInput" class="file-label">
+                        <i class="fas fa-paperclip"></i>
+                    </label>
+                    <input type="file" id="fileInput" class="file-input">
+                    <button type="button" id="micButton" class="transcription-button">
+                        <i class="fas fa-keyboard"></i>
+                    </button>
+                    <button id="sendMessageButton">Send</button>
+                    <div id="filePreviewContainer" style="display: none; padding-top: 10px;">
+                        <strong>Selected file:</strong>
+                        <div id="filePreview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+        <script>
+        let room_id
+        let user_id
+        let chat_username
+        let opposite_user
+        const socket = io.connect('https://2bd1-150-129-146-122.ngrok-free.app');
+        const user_details={{users|tojson}}
+        const profile_pic=user_details['profile-picture']
+        const current_username="{{current_user}}"
+        const messageInput = document.getElementById('messageInput');
+        const messagesContainer = document.getElementById('chat-box')
+        const sendMessageButton = document.getElementById('sendMessageButton');
+        const micButton = document.getElementById('micButton');
+        const profile_picture=document.getElementById('profile_picture')
+        document.addEventListener("DOMContentLoaded", function () {
+        const chatBox = document.getElementById("chat-box");
+        chatBox.innerHTML = `<p class="default-message">Start chatting with your friends</p>`;
+        });
+        const fileInput = document.getElementById('fileInput');
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            const filePreviewContainer = document.getElementById('filePreviewContainer');
+            const filePreview = document.getElementById('filePreview');
+
+            if (file) {
+                filePreviewContainer.style.display = 'block';
+
+                const fileName = file.name;
+                const fileType = file.type;
+                filePreview.innerHTML = ''; 
+
+                if (fileType.match('image.*')) {
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(file);
+                    img.style.maxWidth = '200px';
+                    img.style.maxHeight = '200px';
+                    img.style.objectFit = 'cover';
+                    filePreview.appendChild(img);
+                }
+                else if (fileType === 'application/pdf') {
+                    const pdfIcon = document.createElement('i');
+                    pdfIcon.classList.add('fas', 'fa-file-pdf');
+                    pdfIcon.style.fontSize = '30px';
+                    pdfIcon.style.color = 'red';
+                    filePreview.appendChild(pdfIcon);
+                    const fileNameText = document.createElement('span');
+                    fileNameText.textContent = fileName;
+                    filePreview.appendChild(fileNameText);
+                }
+                else if (fileType === 'application/msword' || fileType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                    const wordIcon = document.createElement('i');
+                    wordIcon.classList.add('fas', 'fa-file-word');
+                    wordIcon.style.fontSize = '30px';
+                    wordIcon.style.color = '#2e76d6';
+                    filePreview.appendChild(wordIcon);
+                    const fileNameText = document.createElement('span');
+                    fileNameText.textContent = fileName;
+                    filePreview.appendChild(fileNameText);
+                }
+                else if (fileType.match('video.*')) {
+                    const video = document.createElement('video');
+                    video.controls = true;
+                    video.style.maxWidth = '200px';
+                    video.style.maxHeight = '200px';
+                    const source = document.createElement('source');
+                    source.src = URL.createObjectURL(file);
+                    source.type = fileType;
+                    video.appendChild(source);
+                    filePreview.appendChild(video);
+                }
+                else if (fileType.match('audio.*')) {
+                    const audio = document.createElement('audio');
+                    audio.controls = true;
+                    const source = document.createElement('source');
+                    source.src = URL.createObjectURL(file);
+                    source.type = fileType;
+                    audio.appendChild(source);
+                    filePreview.appendChild(audio);
+                } else {
+                    const unsupportedMessage = document.createElement('span');
+                    unsupportedMessage.textContent = 'Unsupported file type: ' + fileName;
+                    filePreview.appendChild(unsupportedMessage);
+                }
+            } else {
+                filePreviewContainer.style.display = 'none';
+            }
+        
+        });
+        function startChat(username, requestStatus,receiver_id,sender_id) {               
+            document.getElementById("chat-user").innerHTML = "&nbsp;" + username;
+            const chatBox = document.getElementById("chat-box");
+            chatBox.innerHTML = "";
+            if (requestStatus === 'No request sent') {
+                chatBox.innerHTML = `<p>You're not friends with ${username} yet.</p>
+                                    <button class="send-request-btn" onclick="sendFriendRequest('${username}')">Send Request</button>`;
+                document.getElementById("chatbox-input").style.display = "none";
+            }
+            else if(requestStatus === 'pending' || requestStatus === ''){
+                if (receiver_id === current_username){
+                    chatBox.innerHTML = `<p>${sender_id} has sent you request</p>
+                                    <button class="send-request-btn" onclick="acceptFriendRequest('${sender_id}','${receiver_id}')">Accept</button>
+                                    `;
+                document.getElementById("chatbox-input").style.display = "none";
+
+                }
+                else{
+                    chatBox.innerHTML = `<p>Waiting for ${username} to accept your request</p>`
+                    document.getElementById("chatbox-input").style.display = "none";
+                }
+            }
+                else if(requestStatus === 'accepted'){
+                    starttexting(sender_id,receiver_id,current_username,username)
+                    document.getElementById("chatbox-input").style.display = "block";
+
+                }
+            else {
+                document.getElementById("chatbox-input").style.display = "flex";
+            }
+        }
+        function sendFriendRequest(username) {
+            const chatBox = document.getElementById("chat-box");
+            chatBox.innerHTML = `<p>You're not friends with ${username} yet.</p>
+                                    <button disabled class="send-request-btn">Request sent</button>`;
+                document.getElementById("chatbox-input").style.display = "none";
+
+            alert("Friend request sent to " + username);
+            fetch('/send_request',{
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        'receiver_id': username,
+                        })
+                        })
+                    .then(response => response.json())
+                    .then(data =>{
+                        if (data.success) {                                
+                            window.location.href = '/chat_rooms';
+                        }
+                    })
+                    .catch(error => console.error(error));
+        }
+        function acceptFriendRequest(sender_id,receiver_id){
+            fetch('/accept_request',{
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        'sender_id':sender_id,
+                        'receiver_id':receiver_id,
+                        })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                        room_number=data.room_id
+                        window.location.href = `/chat_rooms`;
+                        })
+                        .catch(error => console.error(error));
+        }
+    function starttexting(sender_id,receiver_id,current_username,username){  
+        chat_username=username   
+
+    const chatBox = document.getElementById("chat-box");
+    chatBox.innerHTML = ""; 
+        fetch('/accept_request',{
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    'sender_id':sender_id,
+                    'receiver_id':receiver_id,
+                    })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        room_number=data.room_id
+                        room_id=room_number
+                        socket.emit('join', { room_id: room_id });
+                        fetch('/chat_room/'+ room_number,{
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                },
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    messages=data.messages
+                                    username_id=data.user_id
+                                    user_id=username_id
+                                    opposite_username=data.opposite_user
+                                    opposite_user=opposite_username
+                                    renderMessages(messages); 
+                                    })
+                                    .catch(error => console.error(error));
+                                    })
+                        .catch(error => console.error(error));
+                        }
+
+    sendMessageButton.addEventListener('click', function () {
+    filePreview.innerHTML = ''; 
+    filePreviewContainer.style.display = 'none';
+    const file = fileInput.files[0];  
+    const content = messageInput.value.trim();
+    const timestamp = new Date().toISOString().slice(0, 19).replace('T', ' ');
+    const messageId = sendMessageButton.getAttribute('data-edit-id');
+    if (messageId) {
+        if (content) {
+            socket.emit('update_message', {
+                messageId: messageId,
+                updatedContent: content
+            });
+            sendMessageButton.removeAttribute('data-edit-id');
+            sendMessageButton.innerHTML = `<i class="fas fa-paper-plane"></i>`; 
+
+        
+        }
+    } else {
+        if (content || file) {
+            const messageData = {
+                content: content,  
+                caption: '',
+                username: current_username,
+                room_id: room_id,
+                timestamp: timestamp,
+                user_id: user_id
+            };
+
+            if (file) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('message', content);
+                formData.append('username', current_username);
+                formData.append('room_id', room_id);
+                formData.append('timestamp', timestamp);
+                formData.append('user_id', user_id);
+
+                fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.filePath) {
+                        messageData.content = data.filePath;
+                        messageData.caption = data.caption;
+                        socket.emit('message', messageData);
+
+                        fileInput.value = '';
+                    }
+                })
+                .catch(error => {
+                    console.error('File upload error:', error);
+                });
+            } else {
+                socket.emit('message', messageData);
+            }
+        }
+    }
+    messageInput.value = '';
+    fileInput.value = '';
+});
+    socket.on('message', function(data) {
+            renderMessages([data]); 
+        });
+        messageInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessageButton.click(); 
+            }
+        });
+    
+        function editMessage(messageId, oldContent) {
+        messageInput.value = oldContent;
+        sendMessageButton.setAttribute('data-edit-id', messageId);
+        sendMessageButton.onclick = function () {
+            const updatedContent = messageInput.value.trim();
+
+            if (updatedContent) {
+                socket.emit('update_message', {
+                    messageId: messageId,
+                    updatedContent: updatedContent
+                });
+                messageInput.value = '';
+                sendMessageButton.removeAttribute('data-edit-id');
+            }
+        };
+    }
+
+    socket.on('message_updated', function (data) {
+        const messageElement = document.getElementById(data.messageId);
+        if (messageElement) {
+            messageElement.querySelector('.message-text').innerText = data.updatedContent;
+        }
+    }); 
+
+    function deleteMessage(messageId) {
+        socket.emit('delete_message', { messageId: messageId });
+    }
+
+    socket.on('message_deleted', function(messageId) {
+        const messageElement = document.getElementById(messageId);
+        if (messageElement) {
+            messageElement.remove();
+        }
+    });
+
+        
+    function renderMessages(messages) {
+        messageInput.value = '';
+        const messagesContainer = document.getElementById("chat-box");
+        messagesContainer.innerHTML = "";
+        messages.forEach(msg => {
+        const messageElement = document.createElement('div');
+        let isSender;
+        if (typeof msg === 'object' && !Array.isArray(msg)) {
+            if (msg.sender) {
+                isSender = msg.sender == user_id;
+            } else {
+                isSender = msg.username === current_username;
+            }
+        }
+        messageElement.classList.add('message', isSender ? 'sender' : 'receiver');
+        messageElement.id = msg.id;
+
+        const messageText = document.createElement('span');
+        messageText.classList.add('message-text');
+
+        const messageContent = msg.content || msg[1];
+        const captionContent = msg.caption || '';
+
+        let isFileMessage = false;
+
+        if (messageContent && messageContent.startsWith('static/')) {
+            const fileName = messageContent.split('/').pop();
+
+            if (fileName.match(/\.(jpg|jpeg|png|gif|webp)$/)) {
+                messageText.innerHTML = `
+                    <div style="text-align: center;">
+                        <img src="/${messageContent}" alt="${fileName}" 
+                             style="max-width: 200px; max-height: 200px; object-fit: cover; border-radius: 8px; margin-top: 10px;" />
+                        ${captionContent ? `<div class="caption-content">${captionContent}</div>` : ''}
+                    </div>
+                `;
+                isFileMessage = true;
+            } else if (fileName.match(/\.(pdf)$/)) {
+                messageText.innerHTML = `
+                    <div style="display: flex; align-items: center; margin-top: 10px;">
+                        <i class="fas fa-file-pdf" style="font-size: 30px; color: red; margin-right: 10px;"></i>
+                        <span style="font-size: 14px; ">${fileName}</span>
+                    </div>
+                    <a href="/${messageContent}" target="_blank" style="font-size: 14px;  text-decoration: none; margin-top: 5px; display: block; color:#fff">
+                        <i class="fas fa-eye" style="margin-right: 5px;"></i> View PDF
+                    </a>
+                    ${captionContent ? `<div class="caption-content" >${captionContent}</div>` : ''}
+                `;
+                isFileMessage = true;
+            } else if (fileName.match(/\.(docx|doc)$/)) {
+                messageText.innerHTML = `
+                    <a href="/${messageContent}" target="_blank">
+                        <i class="fas fa-file-word" style="margin-right: 10px;"></i> View Word Document
+                    </a>
+                    ${captionContent ? `<div class="caption-content">${captionContent}</div>` : ''}
+                `;
+                isFileMessage = true;
+            } else if (fileName.match(/\.(mp4|mov|avi)$/)) {
+                messageText.innerHTML = `
+                    <video width="200" height="150" controls>
+                        <source src="/${messageContent}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    ${captionContent ? `<div class="caption-content">${captionContent}</div>` : ''}
+                `;
+                isFileMessage = true;
+            } else if (fileName.match(/\.(mp3|wav)$/)) {
+                messageText.innerHTML = `
+                    <audio controls>
+                        <source src="/${messageContent}" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    ${captionContent ? `<div class="caption-content">${captionContent}</div>` : ''}
+                `;
+                isFileMessage = true;
+            } else {
+                messageText.innerHTML = `
+                    <a href="/${messageContent}" target="_blank">
+                        <i class="fas fa-download" style="margin-right: 10px;"></i> Download File
+                    </a>
+                    ${captionContent ? `<div class="caption-content">${captionContent}</div>` : ''}
+                `;
+                isFileMessage = true;
+            }
+        } else {
+            messageText.innerHTML = messageContent.replace(/\n/g, '<br>');
+            if (captionContent) {
+                messageText.innerHTML += `<div class="caption-content">${captionContent}</div>`;
+            }
+        }
+
+        const messageMeta = document.createElement('div');
+        messageMeta.classList.add('message-meta');
+        messageMeta.innerHTML = `<small>${msg.timestamp || msg[2]}</small>`;
+        
+        if (isSender) {
+            const threeDotIcon = document.createElement('i');
+            threeDotIcon.classList.add('fas', 'fa-ellipsis-v');
+            threeDotIcon.style.cursor = 'pointer';
+            threeDotIcon.style.position = 'absolute';
+            threeDotIcon.style.top = '10px';
+            threeDotIcon.style.right = '10px';
+            threeDotIcon.style.fontSize = '1.2rem';
+
+            const dropdownMenu = document.createElement('div');
+            dropdownMenu.classList.add('dropdown-menu');
+            dropdownMenu.style.position = 'absolute';
+            dropdownMenu.style.top = '30px';
+            dropdownMenu.style.right = '10px';
+            dropdownMenu.style.backgroundColor = 'white';
+            dropdownMenu.style.border = '1px solid #ddd';
+            dropdownMenu.style.borderRadius = '5px';
+            dropdownMenu.style.display = 'none';
+
+            if (isFileMessage) {
+                dropdownMenu.innerHTML = `
+                    <a class="dropdown-item" href="#" onclick="deleteMessage('${msg.id}')">Delete</a>
+                `;
+            } else {
+                dropdownMenu.innerHTML = `
+                    <a class="dropdown-item" href="#" onclick="editMessage('${msg.id}', '${messageContent}')">Edit</a>
+                    <a class="dropdown-item" href="#" onclick="deleteMessage('${msg.id}')">Delete</a>
+                `;
+            }
+            threeDotIcon.addEventListener('click', function() {
+                dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+            });
+
+            messageElement.appendChild(threeDotIcon);
+            messageElement.appendChild(dropdownMenu);
+        }
+        if(chat_username === opposite_username) {
+            ("inside if")
+        messageElement.appendChild(messageText);
+        messageElement.appendChild(messageMeta);
+        messagesContainer.appendChild(messageElement);
+        }
+    });
+
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}   
+        function logoutAndReload() {
+            fetch('/logout', {
+                method: 'GET',
+                credentials: 'same-origin'
+            })
+            .then(response => {
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Error logging out!');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during logout.');
+            });
+        }
+
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = navigator.language || 'en-US'; 
+
+            let isRecording = false;
+
+            micButton.addEventListener('click', () => {
+                if (!isRecording) {
+                    recognition.start();
+                    micButton.classList.add('mic-active');
+                    isRecording = true;
+                } else {
+                    recognition.stop();
+                    micButton.classList.remove('mic-active');
+                    isRecording = false;
+                }
+            });
+            recognition.onresult = (event) => {
+                let interimTranscript = "";
+                finalTranscript = ""; 
+
+                for (let i = 0; i < event.results.length; i++) {
+                    let transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + " ";        
+                    } else {
+                        interimTranscript += transcript; 
+                    }
+                }
+
+                messageInput.value = finalTranscript; 
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                micButton.classList.remove('mic-active');
+                isRecording = false;
+            };
+
+            recognition.onend = () => {
+                micButton.classList.remove('mic-active');
+
+                isRecording = false;
+            };
+        } else {
+            ('Speech recognition not supported in this browser.');
+            micButton.style.display = 'none';
+        }
+        function edit_profile(){
+            window.location.href='/edit_profile/'+current_username;
+        }
+            document.addEventListener("click", function (event) {
+        document.querySelectorAll(".dropdown-menu").forEach(menu => {
+            if (!menu.contains(event.target) && !menu.previousElementSibling.contains(event.target)) {
+                menu.style.display = "none";
+            }
+        });
+    });
+    function toggleDropdown(event) {
+        event.stopPropagation(); 
+
+        document.querySelectorAll(".dropdown-menu").forEach(menu => {
+            menu.style.display = "none";
+        });
+
+        const dropdownMenu = event.target.nextElementSibling;
+        if (dropdownMenu) {
+            dropdownMenu.style.display = dropdownMenu.style.display === "block" ? "none" : "block";
+        }
+    }
+  socket.on('friend_request_notification', function(data) {
+    if (data.receiver === current_username) {  
+        (data.mesage)
+        showNotification(data.message);
+
+    }
+});
+socket.on('friend_request_accepted',function(data){
+    if(data.receiver !== current_username){
+        (data.message)
+        showNotification(data.message);
+
+        }
+});
+function showNotification(message) {
+    ("message-:",message)
+    if (Notification.permission === "granted") {
+        const img = "static/messenger.png";
+        const notification = new Notification("New Friend Request", { body: message, icon: img });
+
+        notification.onclick = function() {
+            window.focus();
+        };
+    } else {
+        ("Notifications are not enabled");
+    }
+}
+        </script>
+    </body>
+</html>

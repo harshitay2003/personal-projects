@@ -1,0 +1,1251 @@
+{% extends "base.html" %}
+
+{% block title %}Applied Candidates - Job Dashboard{% endblock %}
+
+{% block content %}
+
+
+
+<style>
+    /* Root Variables */
+    :root {
+        --bg-primary: #1a1c23;
+        --bg-secondary: #242731;
+        --text-primary: #e4e6eb;
+        --text-secondary: #9ba1b0;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --success: #059669;
+        --warning: #d97706;
+        --danger: #dc2626;
+        --border: #374151;
+        --card-bg: #2a2d3a;
+        --card-hover: #3a434f;
+        --btn-bg: #3b82f6;
+        --btn-hover: #2563eb;
+        --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        padding: 2rem;
+        overflow: hidden;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        color: var(--text-primary);
+    }
+
+    /* Layout Components */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background-color: var(--card-bg);
+        padding: 2rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        border-color: var(--accent);
+    }
+
+    .details {
+        flex: 1;
+        margin-right: 2rem;
+    }
+
+    .details h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .details p {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .details p i {
+        width: 20px;
+        color: var(--accent);
+    }
+
+    .details a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .details a:hover {
+        color: var(--accent-hover);
+        text-decoration: underline;
+    }
+
+    .action {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 140px;
+    }
+
+    .action a {
+        display: flex;
+        
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        /* background-color: var(--accent); */
+        color: white;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        margin-left: 5rem;
+    }
+
+    .action a:hover {
+        background-color: var(--accent-hover);
+        transform: translateY(-2px);
+    }
+
+    .action i {
+        font-size: 1.1rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        margin: 2rem auto;
+        max-width: 600px;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .empty-state h3 {
+        font-size: 1.5rem;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+
+        
+    .search-filter {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+    }
+
+    .search-filter input {
+        flex: 1;
+        padding: 0.5rem;
+        margin-right: 0.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+    }
+
+    .list-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* Adjust as needed */
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        max-width: 1000px; 
+        width: 100%; 
+    }
+
+    .candidate-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr; /* Adjust as needed */
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background-color: var(--card-bg);
+    }
+
+    
+
+    /* If you have a specific class for the candidates list, ensure it allows overflow */
+    .scroller {
+        overflow-y: auto;
+        max-height: 32rem; 
+    }
+
+  .highlighted-column {
+    background-color: #343843 !important;
+  }
+  .sort-icon {
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 0.9rem;
+  }
+
+</style>
+
+
+<style>
+    .tab-button {
+        padding: 0.75rem 1.5rem;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .tab-button:hover {
+        background-color: var(--card-hover);
+    }
+    
+    .tab-button.active {
+        background-color: var(--accent);
+        color: white;
+        border-color: var(--accent);
+    }
+    </style>
+
+<style>
+   .job-overview-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.job-overview-icon {
+    cursor: pointer;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+.job-overview-icon:hover {
+    color: #000;
+}
+
+.job-overview-container {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    min-width: 320px;
+    margin-top: 0.5rem;
+}
+
+.job-overview-wrapper:hover .job-overview-container {
+    display: block;
+}
+
+.job-overview-list {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.job-overview-list li {
+    flex: 1 1 45%;
+    margin-bottom: 0.5rem;
+}
+
+</style>
+
+
+<style>.more-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.more-trigger {
+    cursor: pointer;
+    color: #3b82f6;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.more-trigger:hover {
+    color: #2563eb;
+}
+
+.more-action-container {
+    display: none;
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 10px;
+    border-radius: 0.5rem;
+    z-index: 1000;
+    min-width: 140px;
+}
+
+.more-action-container a,
+.more-action-container button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #4b5563;
+    background: none;
+    border: none;
+    padding: 5px 0;
+    cursor: pointer;
+    width: 100%;
+    font-size: 14px;
+}
+
+.more-action-container a:hover,
+.more-action-container button:hover {
+    color: #111827;
+}
+
+.more-action-container .accept i {
+    color: #10b981;
+}
+
+.more-action-container .reject i {
+    color: #ef4444;
+}
+
+.no-resume {
+    color: #9ca3af;
+    font-style: italic;
+    display: block;
+    padding: 5px 0;
+}
+
+</style>
+
+
+<style>
+.status_box {
+    position: relative;
+}
+
+.status-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-dropdown-wrapper {
+    position: relative;
+}
+
+.status-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--bg-secondary);
+    border-radius: 0.25rem;
+    padding: 0.25rem;
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 80px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.status-dropdown-wrapper:hover .status-dropdown {
+    display: flex;
+}
+
+.status-dropdown-trigger {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+
+.status-dropdown-trigger:hover {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border: none;
+    border-radius: 0.15rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    text-align: left;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.action i {
+    font-size: 0.75rem;
+    width: 14px;
+    text-align: center;
+}
+
+.action.accept {
+    background-color: var(--success);
+    color: white;
+}
+
+.action.accept:hover {
+    background-color: #059669;
+}
+
+.action.reject {
+    background-color: var(--danger);
+    color: white;
+}
+
+.action.reject:hover {
+    background-color: #dc2626;
+}
+
+.action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+</style>
+
+
+<div class="candidate_container">
+    
+    
+    <div class="job_info_container" style="padding: 1rem;  border-radius: 0.5rem; margin-bottom: 1rem; display: flex
+    ;
+        justify-content: center;">
+        <h3 style="color: #e4e6eb; margin-bottom: 0.5rem; font-size: 1.5rem; text-align: center;">Job Information</h3>
+        
+        <div class="job-overview-wrapper">
+            <div class="job-overview-icon">
+                <i class="fa fa-eye"></i>
+            </div>
+        
+            <div class="job-overview-container">
+                <ul class="job-overview-list">
+                    {% if job_data.job_title %}
+                    <li><strong>Title:</strong> {{ job_data.job_title }}</li>
+                    {% endif %}
+                    {% if job_data.job_skills %}
+                    <li><strong>Skills:</strong> {{ job_data.job_skills }}</li>
+                    {% endif %}
+                    {% if job_data.job_type %}
+                    <li><strong>Type:</strong> {{ job_data.job_type }}</li>
+                    {% endif %}
+                    {% if job_data.job_location %}
+                    <li><strong>Location:</strong> {{ job_data.job_location }}</li>
+                    {% endif %}
+                    {% if job_data.job_salary %}
+                    <li><strong>Salary:</strong> {{ job_data.job_salary }}</li>
+                    {% endif %}
+                    {% if not job_data.job_title and not job_data.job_skills and not job_data.job_type and not job_data.job_location and not job_data.job_salary %}
+                    <li><em>No job information available.</em></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        
+        
+    
+    </div>
+
+    <div class="main_collection_viewer">  
+        <div class="main_header" style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+            <button class="tab-button active" onclick="view_all_candidate('view_candaites')">All Candidates</button>
+            <button class="tab-button" onclick="view_eligible_candidate('eligible_candidate')">Eligible Candidates</button>
+            <button class="tab-button" onclick="view_shortlisted_candidate('shortlisted_candidate')">Shortlisted</button>
+            <button class="tab-button" onclick="view_rejected_candidate('rejected_candidate')">Rejected </button>
+        </div>
+        
+        <div class="main_body">
+
+
+            <div class="view_candaites" id="view_candaites" style="display: block;">
+                {% if all_candidates %}
+                <div class="info_box" style="display: flex; justify-content: space-between;">
+                    <div class="total_applicants">Total Applicants: {{ all_candidates|length }}</div>
+                    <div class="search-filter">
+                        <input type="text" id="search" placeholder="Search by Name, Email, Location, Experience, Skills" onkeyup="filterCandidates()">
+                    </div>
+                </div>
+
+                <div class="table-wrapper" style="max-height: 35rem; width: 100%; overflow: hidden; border-radius: 0.5rem;">
+                    <div class="table-scroll-container" style="overflow-x: auto; width: 100%;">
+                        <table style="width: 100%; min-width: 1200px; border-collapse: collapse; background-color: #1a1c23;">
+                            <thead>
+                                <tr style="background-color: #242731; color: #e4e6eb; position: sticky; top: 0; z-index: 10;">
+                                    <th style="padding: 12px; border: none; min-width: 50px; text-align: center;">S.No</th>
+                                    <th style="padding: 12px; border: none; min-width: 150px;"> <i class="fas fa-user"></i> Name</th>
+                                    <th style="padding: 12px; border: none; min-width: 200px;"> <i class="fas fa-envelope"></i> Email</th>
+                                    <th style="padding: 12px; min-width: 120px;" data-column="experience">
+                                        Experience
+                                        <span class="sort-icon" onclick="sort_column('experience')">⇅</span>
+                                    </th>                          
+                                    <th style="padding: 12px; border: none; min-width: 200px;" data-column="skills">Skills</th>
+                                    <th style="padding: 12px; min-width: 150px;" data-column="current_salary">
+                                        Current Salary
+                                        <span class="sort-icon" onclick="sort_column('current_salary')">⇅</span>
+                                    </th>                          
+                                    <th style="padding: 12px; border: none; min-width: 150px;">Expected Salary</th>
+                                    <th style="padding: 12px; border: none; min-width: 120px;">Notice Period</th>
+                                    <th style="padding: 12px; border: none; min-width: 150px;">Status</th>
+                                    <th style="padding: 12px; border: none; min-width: 120px;">Actions</th>
+                                    <th style="padding: 12px; border: none; min-width: 150px;">Location</th>
+                                    <th style="padding: 12px; min-width: 150px;" data-column="date">
+                                        Date
+                                        <span class="sort-icon" onclick="sort_column('date')">⇅</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for candidate in all_candidates %}
+                                <tr style="border-bottom: 1px solid #444; background-color: #2a2d3a; transition: background-color 0.3s;">
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 50px; text-align: center;">{{ forloop.counter }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.name|default:"None" }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">
+                                        <a href="mailto:{{ candidate.email }}" style="color: #3b82f6; text-decoration: none;">{{ candidate.email|default:"None" }}</a>
+                                    </td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.experience|default:"--" }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">{{ candidate.skills|default:"None" }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.current_salary|default:"--" }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.expected_salary|default:"--" }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.notice_period|default:"--" }}</td>
+                                    
+                                    <td style="padding: 12px; border: none; min-width: 150px;">
+                                        <div class="status_box">
+                                            <div class="status-display">
+                                                {% if candidate.status %}
+                                                    <span class="current-status" style="color: {% if candidate.status == 'Shortlisted' %}#10b981{% elif candidate.status == 'Rejected' %}#ef4444{% else %}#6b7280{% endif %}">
+                                                        <i class="fas fa-{% if candidate.status == 'Shortlisted' %}check-circle{% elif candidate.status == 'Rejected' %}times-circle{% else %}clock{% endif %}"></i>
+                                                        {{ candidate.status }}
+                                                    </span>
+                                                {% else %}
+                                                    <span class="current-status" style="color: #6b7280;">
+                                                        <i class="fas fa-clock"></i>
+                                                        Pending
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="padding: 12px; border: none; min-width: 120px;">
+                                        <div class="more-wrapper">
+                                            <p class="more-trigger">More <i class="fas fa-chevron-down"></i></p>
+                                            <div class="more-action-container">
+                                                {% if candidate.resume_path %}
+                                                <a href="{% url 'serve_resume' candidate.resume_path %}" target="_blank" title="View Resume">
+                                                    <i class="fas fa-file-pdf"></i>
+                                                    <span>Resume</span>
+                                                </a>
+                                                {% else %}
+                                                <span class="no-resume">--</span>
+                                                {% endif %}
+                                                <a href="{% url 'view_candidate_info' candidate.job_link|urlencode candidate.email %}" title="View Candidate">
+                                                    <i class="fas fa-eye"></i>
+                                                    <span>Profile</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.location|default:"None" }}</td>
+                                    <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.date|default:"None" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-users-slash"></i>
+                    <h3>No Candidates Yet</h3>
+                    <p>There are currently no applications for this position. Check back later or share the job posting to attract more candidates.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="eligible_candidate view_candaites" id="eligible_candidate" style="display: none;">
+                {% if eligible_candidates %}
+                    <div class="eligible_candidate_filter">
+                        <div class="info_box" style="display: flex; justify-content: space-between;">
+                            <div class="total_applicants">Total Eligible Applicants: {{ eligible_candidates|length }}</div>
+                            <div class="search-filter">
+                                <input type="text" id="search_eligible" placeholder="Search by Name, Email, Location, Experience, Skills" onkeyup="filterEligibleCandidates()">
+                            </div>
+                        </div>
+                        <div class="table-wrapper" style="max-height: 35rem; max-width: 95rem; overflow: hidden; border-radius: 0.5rem;">
+                            <div class="table-scroll-container" style="overflow-x: auto; max-width: 100%;">
+                                <table style="width: 100%; border-collapse: collapse; background-color: #1a1c23;">
+                                    <thead>
+                                        <tr style="background-color: #242731; color: #e4e6eb;">
+                                            <th style="padding: 12px; border: none; min-width: 50px; text-align: center;">S.No</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;"> <i class="fas fa-user"></i> Name</th>
+                                            <th style="padding: 12px; border: none; min-width: 200px;"> <i class="fas fa-envelope"></i> Email</th>
+                                            <th style="padding: 12px; min-width: 120px;" data-column="experience">
+                                                Experience
+                                                <span class="sort-icon" onclick="sort_column('experience')">⇅</span>
+                                            </th>                          
+                                            <th style="padding: 12px; border: none; min-width: 200px;" data-column="skills">Skills</th>
+                                            <th style="padding: 12px; min-width: 150px;" data-column="current_salary">
+                                                Current Salary
+                                                <span class="sort-icon" onclick="sort_column('current_salary')">⇅</span>
+                                            </th>                          
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Expected Salary</th>
+                                            <th style="padding: 12px; border: none; min-width: 120px;">Notice Period</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Status</th>
+                                            <th style="padding: 12px; border: none; min-width: 120px;">Actions</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Location</th>
+                                            <th style="padding: 12px; min-width: 150px;" data-column="date">
+                                                Date
+                                                <span class="sort-icon" onclick="sort_column('date')">⇅</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for candidate in eligible_candidates %}
+                                        <tr style="border-bottom: 1px solid #444; background-color: #2a2d3a; transition: background-color 0.3s;">
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 50px; text-align: center;">{{ forloop.counter }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.name|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">
+                                                <a href="mailto:{{ candidate.email }}" style="color: #3b82f6; text-decoration: none;">{{ candidate.email|default:"None" }}</a>
+                                            </td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.experience_years|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">{{ candidate.skills|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.current_ctc|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.expected_ctc|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.notice_period|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; min-width: 150px;">
+                                                <div class="status_box">
+                                                    <div class="status-display">
+                                                        {% if candidate.status %}
+                                                            <span class="current-status" style="color: {% if candidate.status == 'Shortlisted' %}#10b981{% elif candidate.status == 'Rejected' %}#ef4444{% else %}#6b7280{% endif %}">
+                                                                <i class="fas fa-{% if candidate.status == 'Shortlisted' %}check-circle{% elif candidate.status == 'Rejected' %}times-circle{% else %}clock{% endif %}"></i>
+                                                                {{ candidate.status }}
+                                                            </span>
+                                                        {% else %}
+                                                            <span class="current-status" style="color: #6b7280;">
+                                                                <i class="fas fa-clock"></i>
+                                                                Pending
+                                                            </span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 12px; border: none; min-width: 120px;">
+                                                <div class="more-wrapper">
+                                                    <p class="more-trigger">More <i class="fas fa-chevron-down"></i></p>
+                                                    <div class="more-action-container">
+                                                        {% if candidate.resume %}
+                                                        <a href="{% url 'serve_resume' candidate.resume %}" target="_blank" title="View Resume">
+                                                            <i class="fas fa-file-pdf"></i>
+                                                            <span>Resume</span>
+                                                        </a>
+                                                        {% else %}
+                                                        <span class="no-resume">--</span>
+                                                        {% endif %}
+                                                        <a href="{% url 'view_candidate_info' candidate.job_link|urlencode candidate.email %}" title="View Candidate">
+                                                            <i class="fas fa-eye"></i>
+                                                            <span>Profile</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.location|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.created_at|date:"F d, Y" }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-users-slash"></i>
+                        <h3>No Eligible Candidates Yet</h3>
+                        <p>There are currently no eligible applications for this position. Check back later or share the job posting to attract more candidates.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="shortlisted_candidate view_candaites" id="shortlisted_candidate" style="display: none;">
+                {% if shortlisted_candidates %}
+                    <div class="shortlisted_candidate_filter">
+                        <div class="info_box" style="display: flex; justify-content: space-between;">
+                            <div class="total_applicants">Total Shortlisted Applicants: {{ shortlisted_candidates|length }}</div>
+                            <div class="search-filter">
+                                <input type="text" id="search_shortlisted" placeholder="Search by Name, Email, Location, Experience, Skills" onkeyup="filterShortlistedCandidates()">
+                            </div>
+                        </div>
+                        <div class="table-wrapper" style="max-height: 35rem; max-width: 95rem; overflow: hidden; border-radius: 0.5rem;">
+                            <div class="table-scroll-container" style="overflow-x: auto; max-width: 100%;">
+                                <table style="width: 100%; border-collapse: collapse; background-color: #1a1c23;">
+                                    <thead>
+                                        <tr style="background-color: #242731; color: #e4e6eb;">
+                                            <th style="padding: 12px; border: none; min-width: 50px; text-align: center;">S.No</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;"> <i class="fas fa-user"></i> Name</th>
+                                            <th style="padding: 12px; border: none; min-width: 200px;"> <i class="fas fa-envelope"></i> Email</th>
+                                            <th style="padding: 12px; min-width: 120px;" data-column="experience">
+                                                Experience
+                                                <span class="sort-icon" onclick="sort_column('experience')">⇅</span>
+                                            </th>                          
+                                            <th style="padding: 12px; border: none; min-width: 200px;" data-column="skills">Skills</th>
+                                            <th style="padding: 12px; min-width: 150px;" data-column="current_salary">
+                                                Current Salary
+                                                <span class="sort-icon" onclick="sort_column('current_salary')">⇅</span>
+                                            </th>                          
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Expected Salary</th>
+                                            <th style="padding: 12px; border: none; min-width: 120px;">Notice Period</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Status</th>
+                                            <th style="padding: 12px; border: none; min-width: 120px;">Actions</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Location</th>
+                                            <th style="padding: 12px; min-width: 150px;" data-column="date">
+                                                Date
+                                                <span class="sort-icon" onclick="sort_column('date')">⇅</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for candidate in shortlisted_candidates %}
+                                        <tr style="border-bottom: 1px solid #444; background-color: #2a2d3a; transition: background-color 0.3s;">
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 50px; text-align: center;">{{ forloop.counter }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.name|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">
+                                                <a href="mailto:{{ candidate.email }}" style="color: #3b82f6; text-decoration: none;">{{ candidate.email|default:"None" }}</a>
+                                            </td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.experience_years|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">{{ candidate.skills|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.current_ctc|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.expected_ctc|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.notice_period|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; min-width: 150px;">
+                                                <div class="status_box">
+                                                    <div class="status-display">
+                                                        {% if candidate.status %}
+                                                            <span class="current-status" style="color: {% if candidate.status == 'Shortlisted' %}#10b981{% elif candidate.status == 'Rejected' %}#ef4444{% else %}#6b7280{% endif %}">
+                                                                <i class="fas fa-{% if candidate.status == 'Shortlisted' %}check-circle{% elif candidate.status == 'Rejected' %}times-circle{% else %}clock{% endif %}"></i>
+                                                                {{ candidate.status }}
+                                                            </span>
+                                                        {% else %}
+                                                            <span class="current-status" style="color: #6b7280;">
+                                                                <i class="fas fa-clock"></i>
+                                                                Pending
+                                                            </span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 12px; border: none; min-width: 120px;">
+                                                <div class="more-wrapper">
+                                                    <p class="more-trigger">More <i class="fas fa-chevron-down"></i></p>
+                                                    <div class="more-action-container">
+                                                        {% if candidate.resume %}
+                                                        <a href="{% url 'serve_resume' candidate.resume %}" target="_blank" title="View Resume">
+                                                            <i class="fas fa-file-pdf"></i>
+                                                            <span>Resume</span>
+                                                        </a>
+                                                        {% else %}
+                                                        <span class="no-resume">--</span>
+                                                        {% endif %}
+                                                        <a href="{% url 'view_candidate_info' candidate.job_link|urlencode candidate.email %}" title="View Candidate">
+                                                            <i class="fas fa-eye"></i>
+                                                            <span>Profile</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.created_at|date:"F d, Y" }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-users-slash"></i>
+                        <h3>No Shortlisted Candidates Yet</h3>
+                        <p>There are currently no shortlisted applications for this position.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="rejected_candidate view_candaites" id="rejected_candidate" style="display: none;">
+                {% if rejected_candidates %}
+                    <div class="rejected_candidate_filter">
+                        <div class="info_box" style="display: flex; justify-content: space-between;">
+                            <div class="total_applicants">Total Rejected Applicants: {{ rejected_candidates|length }}</div>
+                            <div class="search-filter">
+                                <input type="text" id="search_rejected" placeholder="Search by Name, Email, Location, Experience, Skills" onkeyup="filterRejectedCandidates()">
+                            </div>
+                        </div>
+                        <div class="table-wrapper" style="max-height: 35rem; max-width: 95rem; overflow: hidden; border-radius: 0.5rem;">
+                            <div class="table-scroll-container" style="overflow-x: auto; max-width: 100%;">
+                                <table style="width: 100%; border-collapse: collapse; background-color: #1a1c23;">
+                                    <thead>
+                                        <tr style="background-color: #242731; color: #e4e6eb;">
+                                            <th style="padding: 12px; border: none; min-width: 50px; text-align: center;">S.No</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;"> <i class="fas fa-user"></i> Name</th>
+                                            <th style="padding: 12px; border: none; min-width: 200px;"> <i class="fas fa-envelope"></i> Email</th>
+                                            <th style="padding: 12px; min-width: 120px;" data-column="experience">
+                                                Experience
+                                                <span class="sort-icon" onclick="sort_column('experience')">⇅</span>
+                                            </th>                          
+                                            <th style="padding: 12px; border: none; min-width: 200px;" data-column="skills">Skills</th>
+                                            <th style="padding: 12px; min-width: 150px;" data-column="current_salary">
+                                                Current Salary
+                                                <span class="sort-icon" onclick="sort_column('current_salary')">⇅</span>
+                                            </th>                          
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Expected Salary</th>
+                                            <th style="padding: 12px; border: none; min-width: 120px;">Notice Period</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Status</th>
+                                            <th style="padding: 12px; border: none; min-width: 120px;">Actions</th>
+                                            <th style="padding: 12px; border: none; min-width: 150px;">Location</th>
+                                            <th style="padding: 12px; min-width: 150px;" data-column="date">
+                                                Date
+                                                <span class="sort-icon" onclick="sort_column('date')">⇅</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for candidate in rejected_candidates %}
+                                        <tr style="border-bottom: 1px solid #444; background-color: #2a2d3a; transition: background-color 0.3s;">
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 50px; text-align: center;">{{ forloop.counter }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.name|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">
+                                                <a href="mailto:{{ candidate.email }}" style="color: #3b82f6; text-decoration: none;">{{ candidate.email|default:"None" }}</a>
+                                            </td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.experience_years|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 200px;">{{ candidate.skills|default:"None" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.current_ctc|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.expected_ctc|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 120px;">{{ candidate.notice_period|default:"--" }}</td>
+                                            <td style="padding: 12px; border: none; min-width: 150px;">
+                                                <div class="status_box">
+                                                    <div class="status-display">
+                                                        {% if candidate.status %}
+                                                            <span class="current-status" style="color: {% if candidate.status == 'Shortlisted' %}#10b981{% elif candidate.status == 'Rejected' %}#ef4444{% else %}#6b7280{% endif %}">
+                                                                <i class="fas fa-{% if candidate.status == 'Shortlisted' %}check-circle{% elif candidate.status == 'Rejected' %}times-circle{% else %}clock{% endif %}"></i>
+                                                                {{ candidate.status }}
+                                                            </span>
+                                                        {% else %}
+                                                            <span class="current-status" style="color: #6b7280;">
+                                                                <i class="fas fa-clock"></i>
+                                                                Pending
+                                                            </span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 12px; border: none; min-width: 120px;">
+                                                <div class="more-wrapper">
+                                                    <p class="more-trigger">More <i class="fas fa-chevron-down"></i></p>
+                                                    <div class="more-action-container">
+                                                        {% if candidate.resume %}
+                                                        <a href="{% url 'serve_resume' candidate.resume %}" target="_blank" title="View Resume">
+                                                            <i class="fas fa-file-pdf"></i>
+                                                            <span>Resume</span>
+                                                        </a>
+                                                        {% else %}
+                                                        <span class="no-resume">--</span>
+                                                        {% endif %}
+                                                        <a href="{% url 'view_candidate_info' candidate.job_link|urlencode candidate.email %}" title="View Candidate">
+                                                            <i class="fas fa-eye"></i>
+                                                            <span>Profile</span>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 12px; border: none; color: #e4e6eb; min-width: 150px;">{{ candidate.created_at|date:"F d, Y" }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-users-slash"></i>
+                        <h3>No Rejected Candidates Yet</h3>
+                        <p>There are currently no rejected applications for this position.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            
+        
+        </div>
+
+
+
+    </div>
+</div>
+
+
+
+<script>
+    function filterCandidates() {
+        const input = document.getElementById('search');
+        const filter = input.value.toLowerCase();
+        const rows = document.querySelectorAll('tbody tr'); 
+
+        rows.forEach(row => {
+            const name = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+            const email = row.querySelector('td:nth-child(3) a').textContent.toLowerCase();
+            const location = row.querySelector('td:nth-child(8)').textContent.toLowerCase();
+            const skills = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+
+            // Check if any of the fields contain the search term
+            if (name.includes(filter) || email.includes(filter) || location.includes(filter) || skills.includes(filter)) {
+                row.style.display = ''; 
+            } else {
+                row.style.display = 'none'; 
+            }
+        });
+    }
+
+   
+
+    
+let sortStates = {}; // track sort state
+let lastSortedColumn = null; // track highlighted column
+
+function sort_column(column) {
+    const tbody = document.querySelector('.table-body tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+
+    const headers = document.querySelectorAll('thead th');
+    let columnIndex = -1;
+    headers.forEach((header, idx) => {
+        if (header.getAttribute('data-column') === column) {
+            columnIndex = idx;
+        }
+        header.classList.remove('highlighted-column'); // reset
+        const icon = header.querySelector('.sort-icon');
+        if (icon) icon.textContent = '⇅'; // reset icon
+    });
+
+    if (columnIndex === -1) return;
+
+    sortStates[column] = !sortStates[column];
+    const ascending = sortStates[column];
+
+    rows.sort((a, b) => {
+        let aText = a.children[columnIndex].textContent.trim();
+        let bText = b.children[columnIndex].textContent.trim();
+
+        // Numbers
+        if (['experience', 'current_salary', 'expected_salary', 'notice_period'].includes(column)) {
+            const aVal = parseFloat(aText.replace(/[^\d.]/g, '')) || 0;
+            const bVal = parseFloat(bText.replace(/[^\d.]/g, '')) || 0;
+            return ascending ? aVal - bVal : bVal - aVal;
+        }
+
+        // Dates
+        if (column === 'date') {
+            const aDate = new Date(aText);
+            const bDate = new Date(bText);
+            return ascending ? aDate - bDate : bDate - aDate;
+        }
+
+        // Default string
+        return ascending
+            ? aText.localeCompare(bText)
+            : bText.localeCompare(aText);
+    });
+
+    // Apply sort
+    tbody.innerHTML = '';
+    rows.forEach(row => tbody.appendChild(row));
+
+    // Highlight column
+    headers[columnIndex].classList.add('highlighted-column');
+    const sortIcon = headers[columnIndex].querySelector('.sort-icon');
+    if (sortIcon) sortIcon.textContent = ascending ? '▲' : '▼';
+}
+</script>
+
+<script>
+    
+function view_all_candidate(id) {
+    // Hide all content sections
+    document.querySelectorAll('.main_body > div').forEach(div => {
+        div.style.display = 'none';
+    });
+    
+    // Show selected content
+    document.getElementById(id).style.display = 'block';
+    
+    // Update active tab
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function view_eligible_candidate(id) {
+    // Hide all content sections
+    document.querySelectorAll('.main_body > div').forEach(div => {
+        div.style.display = 'none';
+    });
+    
+    // Show selected content
+    document.getElementById(id).style.display = 'block';
+    
+    // Update active tab
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function view_shortlisted_candidate(id) {
+    // Hide all content sections
+    document.querySelectorAll('.main_body > div').forEach(div => {
+        div.style.display = 'none';
+    });
+    
+    // Show selected content
+    document.getElementById(id).style.display = 'block';
+    
+    // Update active tab
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function view_rejected_candidate(id) {
+    // Hide all content sections
+    document.querySelectorAll('.main_body > div').forEach(div => {
+        div.style.display = 'none';
+    });
+    
+    // Show selected content
+    document.getElementById(id).style.display = 'block';
+    
+    // Update active tab
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function filterEligibleCandidates() {
+    const input = document.getElementById('search_eligible');
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll('#eligible_candidate tbody tr');
+
+    rows.forEach(row => {
+        const name = row.querySelector('td:nth-child(1)').textContent.toLowerCase();
+        const email = row.querySelector('td:nth-child(2) a').textContent.toLowerCase();
+        const location = row.querySelector('td:nth-child(8)').textContent.toLowerCase();
+        const skills = row.querySelector('td:nth-child(4)').textContent.toLowerCase();
+
+        if (name.includes(filter) || email.includes(filter) || location.includes(filter) || skills.includes(filter)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+
+</script>
+
+
+<script>
+document.querySelectorAll('.more-trigger').forEach(trigger => {
+    trigger.addEventListener('click', function () {
+        const container = this.nextElementSibling;
+        container.style.display = container.style.display === 'block' ? 'none' : 'block';
+    });
+});
+
+function toggleStatusDropdown(event, trigger) {
+    // Prevent event from bubbling up
+    event.stopPropagation();
+    
+    // Close all other dropdowns
+    document.querySelectorAll('.status-dropdown').forEach(dropdown => {
+        if (dropdown !== trigger.nextElementSibling) {
+            dropdown.style.display = 'none';
+        }
+    });
+    
+    // Toggle current dropdown
+    const dropdown = trigger.nextElementSibling;
+    dropdown.style.display = dropdown.style.display === 'none' ? 'flex' : 'none';
+}
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('.status_box')) {
+        document.querySelectorAll('.status-dropdown').forEach(dropdown => {
+            dropdown.style.display = 'none';
+        });
+    }
+});
+
+// Function to update candidate status
+function update_candidate_status(job_link, candidate_email, new_status) {
+    fetch('/update_candidate_status/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')  // Important for security if CSRF is enforced
+        },
+        body: JSON.stringify({
+            job_link: job_link,
+            applicant_email: candidate_email,
+            new_status: new_status
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message) {
+            show_notification(data.message, 'green');
+        } else {
+            show_notification(data.error || 'Something went wrong', 'red');
+        }
+    })
+    .catch(error => {
+        show_notification('Network error', 'red');
+        console.error('Error:', error);
+    });
+}
+
+</script>
+
+<style>
+.table-wrapper {
+    position: relative;
+    background-color: #1a1c23;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.table-scroll-container {
+    max-height: 35rem;
+    overflow: auto;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+    background: #1a1c23;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Make the header sticky */
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #242731;
+}
+
+/* Ensure the S.No column stays visible */
+th:first-child,
+td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 9;
+    background-color: inherit;
+}
+
+/* Add a shadow to the sticky header */
+thead {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure the S.No column header stays on top */
+th:first-child {
+    z-index: 11;
+}
+</style>
+
+{% endblock %}
+

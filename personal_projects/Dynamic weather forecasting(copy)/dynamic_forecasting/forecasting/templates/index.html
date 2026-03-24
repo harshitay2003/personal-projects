@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Smart Data Assistant</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-green: #059669;
+            --primary-purple: #7c3aed;
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #fdf2f8 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-blue {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-blue:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+
+        .btn-green {
+            background-color: #059669;
+            color: white;
+        }
+
+        .btn-green:hover:not(:disabled) {
+            background-color: #047857;
+        }
+
+        .btn-purple {
+            background-color: #7c3aed;
+            color: white;
+        }
+
+        .btn-purple:hover:not(:disabled) {
+            background-color: #6d28d9;
+        }
+
+        .separator {
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 16px 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+
+        .results {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        }
+
+        .results pre {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .results table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        .results th, .results td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .results th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .results tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .forecast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cards-wrapper {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: nowrap; /* Ensure cards stay in one line */
+            width: 315%;
+        }
+
+        .cards-wrapper .card {
+            flex: 1 1 0; /* Equal width for both cards */
+            min-width: 0; /* Prevent overflow */
+            max-width: 560px; /* Increased from 480px */
+        }
+
+        @media (max-width: 768px) {
+            .cards-wrapper {
+                flex-direction: column; /* Stack cards vertically on small screens */
+                align-items: stretch;
+            }
+            
+            .cards-wrapper .card {
+                max-width: 100%; /* Full width on small screens */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Smart Data Assistant</h1>
+            <p>Upload, analyze, and forecast your data with AI-powered insights</p>
+        </div>
+
+        <div class="grid center-cards">
+            <!-- Configuration Section -->
+            <div class="cards-wrapper">  
+            <div class="card">
+                <div class="card-title">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.1m0-6.364l1.414-1.414a4 4 0 015.656 0l4 4a4 4 0 01-5.656 5.656l-1.1-1.1"/>
+                    </svg>
+                    Backend Configuration
+                </div>
+                
+                <!-- <div class="form-group">
+                    <label for="backend">Backend URL</label>
+                    <input type="text" id="backend" value="http://0.0.0.0:5000" placeholder="e.g., http://localhost:5000">
+                </div> -->
+                
+                <div class="separator"></div>
+                
+                <div class="form-group">
+                    <label for="csvFile">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Upload CSV File
+                    </label>
+                    <input type="file" id="csvFile" accept=".csv">
+                    <div id="uploadedFile" class="badge hidden">📁 <span></span></div>
+                    <button class="btn btn-blue" onclick="uploadFile()" id="uploadBtn">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        Upload File
+                    </button>
+                </div>
+            </div>
+
+            <!-- Q&A Section -->
+            <div class="card">
+                <div class="card-title">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    Ask Questions
+                </div>
+                
+                <div class="form-group">
+                    <label for="question">Your Question</label>
+                    <textarea id="question" placeholder="E.g., What is the trend in sales over time?"></textarea>
+                </div>
+                <button class="btn btn-green" onclick="askQuestion()" id="askBtn">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    Ask AI
+                </button>
+            </div>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1;">
+                <div class="card-title">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                    Time Series Forecasting
+                </div>
+                
+                <div class="forecast-grid">
+                    <div class="form-group">
+                        <label for="dateCol">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            Date Column
+                        </label>
+                        <input type="text" id="dateCol" placeholder="e.g., date, timestamp">
+                    </div>
+                    <div class="form-group">
+                        <label for="valueCol">Target Column</label>
+                        <input type="text" id="valueCol" placeholder="e.g., sales, revenue">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="periods">Forecast Periods</label>
+                        <input type="number" id="periods" value="30" placeholder="30">
+                    </div>
+                    <div class="form-group">
+                        <label for="freq">Frequency</label>
+                        <select id="freq">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly" selected>Monthly</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-purple" onclick="runForecast()" id="forecastBtn">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                    Generate Forecast
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card results hidden" id="resultsCard">
+                <div class="card-title">Results</div>
+                <pre id="responseBox" class="hidden"></pre>
+                <table id="responseTable" class="hidden"></table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let loading = false;
+
+        function showToast(title, message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#3b82f6'};
+                color: white;
+                padding: 12px 16px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.innerHTML = `<strong>${title}</strong><br>${message}`;
+            
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        function setLoading(isLoading) {
+            loading = isLoading;
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.disabled = isLoading;
+                if (isLoading) {
+                    btn.innerHTML = btn.innerHTML.replace(/Upload File|Ask AI|Generate Forecast/, 
+                        btn.id === 'uploadBtn' ? 'Uploading...' : 
+                        btn.id === 'askBtn' ? 'Thinking...' : 'Forecasting...');
+                }
+            });
+        }
+
+        function validateBackend() {
+            // const backendUrl = document.getElementById('backend').value;
+            if (!backendUrl.startsWith('http')) {
+                showToast('Invalid URL', 'Please enter a valid backend URL starting with http or https', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        // function showResults(content) {
+        //     const resultsCard = document.getElementById('resultsCard');
+        //     const responseBox = document.getElementById('responseBox');
+        //     responseBox.textContent = content;
+        //     resultsCard.classList.remove('hidden');
+        //     resultsCard.scrollIntoView({ behavior: 'smooth' });
+        // }
+        function showResults(content) {
+            console.log('showResults received:', content, 'Type:', typeof content);
+
+            const resultsCard = document.getElementById('resultsCard');
+            const responseBox = document.getElementById('responseBox');
+            const responseTable = document.getElementById('responseTable');
+
+            // Clear previous content
+            responseBox.innerHTML = '';
+            responseTable.innerHTML = '';
+            responseBox.classList.add('hidden');
+            responseTable.classList.add('hidden');
+
+            // Check if content is an array of objects
+            if (Array.isArray(content) && content.length > 0 && typeof content[0] === 'object' && content[0] !== null) {
+                const headers = Object.keys(content[0]);
+                const thead = document.createElement('thead');
+                const headerRow = document.createElement('tr');
+                headers.forEach(header => {
+                    const th = document.createElement('th');
+                    th.textContent = header === 'ds' ? 'Date' : header === 'yhat' ? 'Forecasted Value' : header;
+                    headerRow.appendChild(th);
+                });
+                thead.appendChild(headerRow);
+                responseTable.appendChild(thead);
+
+                const tbody = document.createElement('tbody');
+                content.forEach(item => {
+                    const row = document.createElement('tr');
+                    headers.forEach(header => {
+                        const td = document.createElement('td');
+                        if (header === 'ds' && item[header]) {
+                            const date = new Date(item[header]);
+                            td.textContent = date.toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            });
+                        } else {
+                            td.textContent = item[header] ?? '';
+                            if (header === 'yhat' && typeof item[header] === 'number') {
+                                td.textContent = item[header].toFixed(2);
+                            }
+                        }
+                        row.appendChild(td);
+                    });
+                    tbody.appendChild(row);
+                });
+                responseTable.appendChild(tbody);
+                responseTable.classList.remove('hidden');
+            } else {
+                responseBox.textContent = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
+                responseBox.classList.remove('hidden');
+            }
+
+            resultsCard.classList.remove('hidden');
+            resultsCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function uploadFile() {
+            // if (!validateBackend()) return;
+
+            const fileInput = document.getElementById('csvFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showToast('No file selected', 'Please select a CSV file to upload', 'error');
+                return;
+            }
+
+            setLoading(true);
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                // const backendUrl = document.getElementById('backend').value;
+                const response = await fetch('/upload_file', {
+                    method: 'POST',
+                    body: formData,
+                });
+                
+                const data = await response.json();
+                
+                const badge = document.getElementById('uploadedFile');
+                badge.querySelector('span').textContent = file.name;
+                badge.classList.remove('hidden');
+                
+                showResults(`✅ Upload successful!\n\nColumns detected: ${data.columns.join(', ')}`);
+                showToast('File uploaded successfully', `Found ${data.columns.length} columns in your dataset`, 'success');
+            } catch (error) {
+                showToast('Upload failed', `Error: ${error.message}`, 'error');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        async function runForecast() {
+            // if (!validateBackend()) return;
+
+            const dateCol = document.getElementById('dateCol').value;
+            const valueCol = document.getElementById('valueCol').value;
+            const periods = document.getElementById('periods').value;
+            const freq = document.getElementById('freq').value; // Get frequency from dropdown
+            // const backendUrl = document.getElementById('backend').value;
+            const forecastBtn = document.getElementById('forecastBtn');
+
+            if (!dateCol || !valueCol || !periods || !freq) {
+                showToast('Incomplete input', 'Please fill all forecasting fields', 'error');
+                return;
+            }
+
+            setLoading(true);
+            forecastBtn.disabled = true;
+
+            try {
+                const response = await fetch('/forecast', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date_col: dateCol, value_col: valueCol, periods, freq })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                console.log('runForecast data:', data);
+                showResults(data);
+                showToast('Forecast completed', `Generated ${periods} future predictions`, 'success');
+            } catch (error) {
+                showResults(`Error generating forecast: ${error.message}`);
+                showToast('Forecast failed', `Error: ${error.message}`, 'error');
+            } finally {
+                setLoading(false);
+                forecastBtn.disabled = false;
+            }
+        }
+
+        //                 function showResults(content) {
+        //     const resultsCard = document.getElementById('resultsCard');
+        //     const responseBox = document.getElementById('responseBox');
+        //     const responseTable = document.getElementById('responseTable');
+
+        //     // Clear previous content
+        //     responseBox.innerHTML = '';
+        //     responseTable.innerHTML = '';
+        //     responseBox.classList.add('hidden');
+        //     responseTable.classList.add('hidden');
+
+        //     // Handle plain text content
+        //     if (typeof content === 'string') {
+        //         try {
+        //             // Try parsing as JSON
+        //             const parsed = JSON.parse(content);
+        //             // If it's an array or object, process as table
+        //             if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
+        //                 const headers = Object.keys(parsed[0]);
+        //                 const thead = document.createElement('thead');
+        //                 const headerRow = document.createElement('tr');
+        //                 headers.forEach(header => {
+        //                     const th = document.createElement('th');
+        //                     th.textContent = header === 'ds' ? 'Date' : header === 'yhat' ? 'Forecasted Value' : header;
+        //                     headerRow.appendChild(th);
+        //                 });
+        //                 thead.appendChild(headerRow);
+        //                 responseTable.appendChild(thead);
+
+        //                 const tbody = document.createElement('tbody');
+        //                 parsed.forEach(item => {
+        //                     const row = document.createElement('tr');
+        //                     headers.forEach(header => {
+        //                         const td = document.createElement('td');
+        //                         if (header === 'ds' && item[header]) {
+        //                             // Format date
+        //                             const date = new Date(item[header]);
+        //                             td.textContent = date.toLocaleDateString('en-US', {
+        //                                 year: 'numeric',
+        //                                 month: 'short',
+        //                                 day: 'numeric'
+        //                             });
+        //                         } else {
+        //                             td.textContent = item[header] ?? '';
+        //                             // Format numbers to 2 decimal places if applicable
+        //                             if (header === 'yhat' && typeof item[header] === 'number') {
+        //                                 td.textContent = item[header].toFixed(2);
+        //                             }
+        //                         }
+        //                         row.appendChild(td);
+        //                     });
+        //                     tbody.appendChild(row);
+        //                 });
+        //                 responseTable.appendChild(tbody);
+        //                 responseTable.classList.remove('hidden');
+        //             } else {
+        //                 // Non-tabular JSON, display as text
+        //                 responseBox.textContent = JSON.stringify(parsed, null, 2);
+        //                 responseBox.classList.remove('hidden');
+        //             }
+        //         } catch (e) {
+        //             // Not JSON, display as plain text
+        //             responseBox.textContent = content;
+        //             responseBox.classList.remove('hidden');
+        //         }
+        //     } else if (Array.isArray(content) && content.length > 0 && typeof content[0] === 'object') {
+        //         // Handle array of objects directly
+        //         const headers = Object.keys(content[0]);
+        //         const thead = document.createElement('thead');
+        //         const headerRow = document.createElement('tr');
+        //         headers.forEach(header => {
+        //             const th = document.createElement('th');
+        //             th.textContent = header === 'ds' ? 'Date' : header === 'yhat' ? 'Forecasted Value' : header;
+        //             headerRow.appendChild(th);
+        //         });
+        //         thead.appendChild(headerRow);
+        //         responseTable.appendChild(thead);
+
+        //         const tbody = document.createElement('tbody');
+        //         content.forEach(item => {
+        //             const row = document.createElement('tr');
+        //             headers.forEach(header => {
+        //                 const td = document.createElement('td');
+        //                 if (header === 'ds' && item[header]) {
+        //                     // Format date
+        //                     const date = new Date(item[header]);
+        //                     td.textContent = date.toLocaleDateString('en-US', {
+        //                         year: 'numeric',
+        //                         month: 'short',
+        //                         day: 'numeric'
+        //                     });
+        //                 } else {
+        //                     td.textContent = item[header] ?? '';
+        //                     // Format numbers to 2 decimal places if applicable
+        //                     if (header === 'yhat' && typeof item[header] === 'number') {
+        //                         td.textContent = item[header].toFixed(2);
+        //                     }
+        //                 }
+        //                 row.appendChild(td);
+        //             });
+        //             tbody.appendChild(row);
+        //         });
+        //         responseTable.appendChild(tbody);
+        //         responseTable.classList.remove('hidden');
+        //     } else {
+        //         // Fallback for other types
+        //         responseBox.textContent = JSON.stringify(content, null, 2);
+        //         responseBox.classList.remove('hidden');
+        //     }
+
+        //     // Show results card and scroll to it
+        //     resultsCard.classList.remove('hidden');
+        //     resultsCard.scrollIntoView({ behavior: 'smooth' });
+        // }
+
+        // async function uploadFile() {
+        //     if (!validateBackend()) return;
+
+        //     const fileInput = document.getElementById('csvFile');
+        //     const file = fileInput.files[0];
+            
+        //     if (!file) {
+        //         showToast('No file selected', 'Please select a CSV file to upload', 'error');
+        //         return;
+        //     }
+
+        //     setLoading(true);
+        //     const formData = new FormData();
+        //     formData.append('file', file);
+
+        //     try {
+        //         const backendUrl = document.getElementById('backend').value;
+        //         const response = await fetch(`${backendUrl}/upload`, {
+        //             method: 'POST',
+        //             body: formData,
+        //         });
+                
+        //         const data = await response.json();
+                
+        //         // Show uploaded file badge
+        //         const badge = document.getElementById('uploadedFile');
+        //         badge.querySelector('span').textContent = file.name;
+        //         badge.classList.remove('hidden');
+                
+        //         showResults(`✅ Upload successful!\n\nColumns detected: ${data.columns.join(', ')}`);
+        //         showToast('File uploaded successfully', `Found ${data.columns.length} columns in your dataset`, 'success');
+        //     } catch (error) {
+        //         showToast('Upload failed', `Error: ${error.message}`, 'error');
+        //     } finally {
+        //         setLoading(false);
+        //     }
+        // }
+        // async function uploadFile() {
+        //     if (!validateBackend()) return;
+
+        //     const fileInput = document.getElementById('csvFile');
+        //     const file = fileInput.files[0];
+            
+        //     if (!file) {
+        //         showToast('No file selected', 'Please select a CSV file to upload', 'error');
+        //         return;
+        //     }
+
+        //     setLoading(true);
+        //     const formData = new FormData();
+        //     formData.append('file', file);
+
+        //     try {
+        //         const backendUrl = document.getElementById('backend').value;
+        //         const response = await fetch(`${backendUrl}/upload`, {
+        //             method: 'POST',
+        //             body: formData,
+        //         });
+                
+        //         const data = await response.json();
+                
+        //         // Show uploaded file badge
+        //         const badge = document.getElementById('uploadedFile');
+        //         badge.querySelector('span').textContent = file.name;
+        //         badge.classList.remove('hidden');
+                
+        //         showResults(`✅ Upload successful!\n\nColumns detected: ${data.columns.join(', ')}`);
+        //         showToast('File uploaded successfully', `Found ${data.columns.length} columns in your dataset`, 'success');
+        //     } catch (error) {
+        //         showToast('Upload failed', `Error: ${error.message}`, 'error');
+        //     } finally {
+        //         setLoading(false);
+        //     }
+        // }
+
+        async function askQuestion() {
+            // if (!validateBackend()) return;
+            
+            const question = document.getElementById('question').value.trim();
+            if (!question) {
+                showToast('Empty question', 'Please enter a question about your data', 'error');
+                return;
+            }
+
+            setLoading(true);
+            try {
+                // const backendUrl = document.getElementById('backend').value;
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+                
+                const data = await response.json();
+                showResults(`🧠 AI Answer:\n\n${data.answer}`);
+                showToast('Question answered', 'AI has analyzed your data and provided insights', 'success');
+            } catch (err) {
+                showToast('Question failed', 'Could not process your question', 'error');
+                console.error('Ask error:', err);
+            } finally {
+                setLoading(false);
+                // Reset button text
+                document.getElementById('askBtn').innerHTML = `
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    Ask AI
+                `;
+            }
+        }
+
+        // async function runForecast() {
+        //     if (!validateBackend()) return;
+            
+        //     const dateCol = document.getElementById('dateCol').value.trim();
+        //     const valueCol = document.getElementById('valueCol').value.trim();
+        //     const periods = document.getElementById('periods').value;
+            
+        //     if (!dateCol || !valueCol) {
+        //         showToast('Missing columns', 'Please specify both date and target columns', 'error');
+        //         return;
+        //     }
+
+        //     setLoading(true);
+        //     try {
+        //         const backendUrl = document.getElementById('backend').value;
+        //         const response = await fetch(`${backendUrl}/forecast`, {
+        //             method: 'POST',
+        //             headers: { 'Content-Type': 'application/json' },
+        //             body: JSON.stringify({
+        //                 date_col: dateCol,
+        //                 value_col: valueCol,
+        //                 periods: parseInt(periods)
+        //             })
+        //         });
+                
+        //         const data = await response.json();
+        //         console.log(data)
+        //         let result = `📈 Forecast Results (${periods} periods):\n\n`;
+        //         data.forEach(row => {
+        //             result += `${row.ds} → ${row.yhat.toFixed(2)}\n`;
+        //         });
+        //         showResults(result);
+        //         showToast('Forecast completed', `Generated ${periods} future predictions`, 'success');
+        //     } catch (err) {
+        //         showToast('Forecast failed', 'Could not generate forecast', 'error');
+        //         console.error('Forecast error:', err);
+        //     } finally {
+        //         setLoading(false);
+        //         // Reset button text
+        //         document.getElementById('forecastBtn').innerHTML = `
+        //             <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        //                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+        //             </svg>
+        //             Generate Forecast
+        //         `;
+        //     }
+        // }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

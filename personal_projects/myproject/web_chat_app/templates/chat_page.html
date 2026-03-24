@@ -1,0 +1,740 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="{% static 'images/messenger.png' %}" type="image/png">
+
+        <title>ChatSphere - Connect & Talk</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+        
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1E1E2E;
+        }
+        .main-container {
+            position: relative;
+            width: 1000px;
+            max-width: 100%;
+            height: calc(100vh - 40px);
+            background: #F8F9FA;
+            display: flex;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.4);
+            border-radius: 10px;
+        }
+        .left-container {
+            width: 30%;
+            background: #2A2D3E;
+            border-right: 2px solid #DDDDDD;
+            overflow-y: auto;
+            color: white;
+            padding: 10px;
+            overflow-x:hidden;
+        }
+        .chat-list {
+            list-style: none;
+            padding: 0;
+            height:25%;
+            overflow-y:auto;
+            overflow-x:hidden;
+        }
+        .chat-list li {
+            padding: 15px;
+            border-bottom: 1px solid #44475A;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .chat-list li:hover {
+            background: #4A90E2;
+        }
+        .right-container {
+            width: 70%;
+            background: #F8F9FA;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 15px;
+            background: #4A90E2;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .chat-box {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            color: #333;
+            text-align: center;
+        }
+        .chatbox-input {
+            display: flex;
+            align-items: center;
+            background: #E0E0E0;
+            padding: 10px;
+        }
+        .chatbox-input input {
+            flex-grow: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            outline: none;
+            margin-bottom:1%;
+            width: 69%;
+        }
+        .chatbox-input button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom:1%;
+        }
+        .send-request-btn {
+            background: #4A90E2;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+         .messages {
+            overflow-y: scroll;
+            flex-grow: 1;
+            margin-bottom: 20px;
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            max-width: 70%;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .sender {
+            background-color: #4A90E2;  
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .receiver {
+            background-color: #e1e1e1;  
+            color: #343a40;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .message-text {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 10px;
+            word-wrap: break-word;
+        }
+        .message-meta {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 12px;
+            color: gray;
+        }
+
+        .timestamp-left {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .status-right {
+            text-align: right;
+        }
+
+        .status-left {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .timestamp-right {
+            text-align: right;
+        }
+        .sender .message-meta {
+            color: white;
+        }
+
+        .receiver .message-meta {
+            color: black;
+        }
+        .file-input {
+            display: none;
+        }
+        .file-label {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .transcription-button{
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .logout-button {
+            position: absolute;
+            top: 0.5%;
+            right: 10px;
+            background-color: #1E1E2E;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .logout-button:hover {
+            background-color: #feb47b;
+        }
+        .profile-container {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 2px solid #44475A;
+        }
+
+        .profile-picture {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #fff; 
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        .file-preview-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-profile-pic {
+            width: 40px;  
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+        .selected-chat {
+            background: #4A90E2 !important;
+        }
+        .message-checkbox {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%; 
+            appearance: none; 
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: transparent;
+            border: 2px solid #4A90E2; 
+            cursor: pointer;
+            position: absolute;
+            right: -30px; 
+            top: 50%;
+            transform: translateY(-50%); 
+        }
+
+
+        .message-checkbox:checked {
+            background-color: #4A90E2;
+            border: 2px solid #4A90E2;
+        }
+        .message-checkbox:checked::after {
+            content: "✔";
+            font-size: 12px;
+            color: white;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .multi-action-buttons {
+            margin-top: 10px;
+            display: flex;
+            background:#1E1E2E;
+            height:10%;
+            width:98%;
+            margin:7px;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .delete-button, .copy-button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-button {
+            background: #1E1E2E;
+            color: #4A90E2;
+        }
+
+        .copy-button{
+            background: #1E1E2E;
+            color: #4A90E2;
+            margin-top: -8.5%;
+            margin-left: 82%;
+        }
+        .delete-button:hover {
+            color:#92c3fa
+
+        }
+        .copy-button:hover {
+            color:#92c3fa
+
+        }
+        .back-button {
+            background-color: transparent; 
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #4A90E2;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .back-button i {
+            font-size: 24px;
+        }
+
+        .back-button:hover {
+            color: #357ABD; 
+            transform: scale(1.1); 
+        }
+
+        .back-button:active {
+            transform: scale(0.9);
+        }
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-container input {
+            width: 100%;
+            padding: 10px 40px 10px 40px; /* Adjust padding for icons */
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .input-container .icon {
+            position: absolute;
+            font-size: 18px;
+            color: gray;
+            cursor: pointer;
+        }
+
+        .emoji-icon {
+            left: 10px; /* Emoji icon inside input */
+        }
+
+        .mic-icon {
+            right: 10px; /* Mic icon inside input */
+        }
+        .recording {
+            color: red !important;
+        }
+        .emoji-picker {
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            z-index: 1000;
+            height:10%;
+            overflow-y:auto;
+            overflow-x:hidden
+        }
+        .emoji {
+            cursor: pointer;
+            font-size: 24px;
+            margin: 5px;
+        }
+        .emoji:hover {
+            background-color: #f0f0f0;
+        }
+        .search-container {
+            position: relative;
+            width: 96%;
+            margin: 4%;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 40px 12px 40px; /* Extra space for icon */
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;  /* Adjust icon position */
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #888;
+        }
+        .section-title{
+            display:flex;
+            justify-content: space-between;
+        }
+
+        .section-title :hover{
+            color: #4A90E2;
+        }
+        .group-box {
+            display: none; 
+            position: absolute;
+            top: 25%;
+            right: 20%;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            width: 270px;
+            z-index: 1000;
+        }
+
+        .group-box h4 {
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color:black;
+        }
+
+        .group-box input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .user-list {
+            max-height: 180px;
+            overflow-y: auto;
+            margin-top: 10px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            list-style: none;
+            background: #f9f9f9;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+            background: white;
+            cursor: pointer;
+            transition: background 0.2s ease-in-out;
+        }
+
+        .user-item:hover {
+            background: #f1f1f1;
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Proper alignment for checkbox, image, and name */
+        .user-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .user-item img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+        }
+
+        .user-item span {
+            flex-grow: 1;  /* Allows name to take remaining space */
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Button Styling */
+        .group-box button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .group-box button:hover {
+            background: #357ABD;
+        }
+        .left-container::-webkit-scrollbar,
+        .chat-list::-webkit-scrollbar,
+        .messages::-webkit-scrollbar,
+        .group-box::-webkit-scrollbar {
+            width: 5px; /* Width of the scrollbar */
+        }
+
+        .left-container::-webkit-scrollbar-thumb,
+        .chat-list::-webkit-scrollbar-thumb,
+        .messages::-webkit-scrollbar-thumb,
+        .group-box::-webkit-scrollbar-thumb {
+            background: #4A90E2; /* Color of the scrollbar thumb */
+            border-radius: 5px; /* Rounded corners */
+        }
+
+        .left-container::-webkit-scrollbar-thumb:hover,
+        .chat-list::-webkit-scrollbar-thumb:hover,
+        .messages::-webkit-scrollbar-thumb:hover,
+        .group-box::-webkit-scrollbar-thumb:hover {
+            background: #4A90E2; /* Darker color on hover */
+        }
+
+        .left-container::-webkit-scrollbar-track,
+        .chat-list::-webkit-scrollbar-track,
+        .messages::-webkit-scrollbar-track,
+        .group-box::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 5px; 
+        }
+        </style>
+    </head>
+    <body>        
+        <div class="main-container">
+            <button class="logout-button" onclick="logoutAndReload()">Logout</button>
+            <div class="left-container">
+                <button onclick="goBack()" class="back-button"><i style="font-size:24px" class="fa">&#xf060;</i></button>
+                <div class="profile-container">
+                    <img
+                        src="{% if profile_pic %}{% static profile_pic.url %}{% else %}{% static 'profile_picture.webp' %}{% endif %}"
+                        alt="Profile Picture"
+                        onclick="edit_profile()"
+                        class="profile-picture"
+                        id="profile_picture"
+                    > 
+                    <p class="profile-name">{{current_user}}</p>
+                </div>
+                <br>
+                <h5 class="section-title">
+                    <span>Friends</span>
+                    <i class="fa" style="font-size:24px; cursor: pointer;" onclick="toggleGroupBox()">&#xf142;</i>
+                </h5>
+                
+     
+                <div id="groupBox" class="group-box">
+                    <h4>Create Group</h4>
+                    <i class="fa fa-times close-btn" style="color:black;" onclick="closeGroupBox()"></i> 
+                    <input type="text" id="groupName" placeholder="Enter group name">
+                    
+                    <ul id="userList" class="user-list"></ul> <!-- Users will be added dynamically here -->
+                
+                    <button onclick="createGroup()">Create</button>
+                </div>
+                <ul class="chat-list">
+                   {% for user in users %}
+                   {% if user.request_status == 'accepted' %}
+                    <li id="chat-{{ user.username }}"  onclick="startChat('{{ user.username }}', '{{ user.request_status }}','{{user.receiver_id}}','{{user.sender_id}}')"> 
+                        <div class="user-info">
+                            <img src="{% if user.profile_picture %}{% static user.profile_picture.url %}{% else %}{% static 'profile_picture.webp' %}{% endif %}" alt="Profile Picture" class="chat-profile-pic">
+                            <span>{{ user.username }}</span>
+                        </div>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+                <h5 class="section-title">Groups</h5>
+                <ul class="chat-list">
+                    {% for group in groups %}
+                    <li onclick="openGroupChat('{{ group.id }}')">
+                        <div class="user-info">
+                            <i class="fas fa-users" style="font-size: 20px; color: white;"></i>
+                            <span>{{ group.name }}</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul> 
+                <div class="search-container">
+                    <i class="fa fa-search search-icon"></i> <!-- Search Icon -->
+                    <input type="text" id="searchInput" placeholder="Search users..." onkeyup="filterUsers()">
+                </div>
+                <div id="userListContainer"></div>
+
+            </div>
+            <div class="right-container">
+                <div class="header">Chat with
+                    <span id="chat-user"> &nbsp; Select a contact</span>
+                </div>
+                <div id="forwardModal" class="modal" style="display: none; position: fixed; top: 50%; left: 55%; transform: translate(-50%, -50%);
+                background: white; padding: 20px; box-shadow: 0px 0px 10px rgba(0,0,0,0.3); border-radius: 8px; height:25%; width:32%; overflow-y:auto; overflow-x:hidden;">
+                    <h5>Select a user to forward</h5>
+                    <ul id="forwardUserList"></ul>
+                    <button class="btn btn-primary mt-2" onclick="sendForwardedMessage()">Send</button>
+                    <button class="btn btn-secondary mt-2" onclick="closeForwardPopup()">Cancel</button>
+                </div>
+
+                <div class="chat-box" id="chat-box"></div>
+                <div class="multi-action-buttons" style="display:none;" id="btn-box">
+                    <button id="deleteSelectedButton" class="delete-button" style="display:none;"><i class="material-icons" style="font-size: 42px; margin-left:38rem;">&#xe872;</i></button>
+                    <!-- <button id="forwardSelectedButton" class="forward-button">Forward Selected</button> -->
+                    <button id="copySelectedButton" class="copy-button" style="display:none;"><i style="font-size:32px" class="fa">&#xf0c5;</i></button>
+                </div>
+                
+                <div class="chatbox-input" id="chatbox-input">
+                    <div class="input-container">
+                        <i class="far fa-smile emoji-icon icon" id="emojiButton"></i>
+                        <input type="text" id="messageInput" placeholder="Type a message...">
+                        <i class="fas fa-microphone mic-icon icon" id="record-audio"></i>
+                    </div>
+                    <div class="emoji-picker" id="emojiPicker">
+                        <span class="emoji" data-emoji="😀">😀</span>
+                        <span class="emoji" data-emoji="😁">😁</span>
+                        <span class="emoji" data-emoji="😂">😂</span>
+                        <span class="emoji" data-emoji="🤣">🤣</span>
+                        <span class="emoji" data-emoji="😃">😃</span>
+                        <span class="emoji" data-emoji="😄">😄</span>
+                        <span class="emoji" data-emoji="😅">😅</span>
+                        <span class="emoji" data-emoji="😆">😆</span>
+                        <span class="emoji" data-emoji="😉">😉</span>
+                        <span class="emoji" data-emoji="😊">😊</span>
+                        <span class="emoji" data-emoji="😇">😇</span>
+                        <span class="emoji" data-emoji="🥰">🥰</span>
+                        <span class="emoji" data-emoji="😍">😍</span>
+                        <span class="emoji" data-emoji="😋">😋</span>
+                        <span class="emoji" data-emoji="😎">😎</span>
+                        <span class="emoji" data-emoji="😏">😏</span>
+                        <span class="emoji" data-emoji="😒">😒</span>
+                        <span class="emoji" data-emoji="😞">😞</span>
+                        <span class="emoji" data-emoji="😔">😔</span>
+                        <span class="emoji" data-emoji="😟">😟</span>
+                        <span class="emoji" data-emoji="😢">😢</span>
+                        <span class="emoji" data-emoji="😭">😭</span>
+                        <span class="emoji" data-emoji="😤">😤</span>
+                        <span class="emoji" data-emoji="😠">😠</span>
+                        <span class="emoji" data-emoji="😡">😡</span>
+                        <span class="emoji" data-emoji="🤬">🤬</span>
+                        <span class="emoji" data-emoji="😱">😱</span>
+                        <span class="emoji" data-emoji="😨">😨</span>
+                        <span class="emoji" data-emoji="😰">😰</span>
+                        <span class="emoji" data-emoji="😳">😳</span>
+                        <span class="emoji" data-emoji="🤯">🤯</span>
+                        <span class="emoji" data-emoji="😵">😵</span>
+                        <span class="emoji" data-emoji="🤪">🤪</span>
+                        <span class="emoji" data-emoji="😷">😷</span>
+                        <span class="emoji" data-emoji="🤒">🤒</span>
+                        <span class="emoji" data-emoji="🤕">🤕</span>
+                        <span class="emoji" data-emoji="🤑">🤑</span>
+                        <span class="emoji" data-emoji="🤠">🤠</span>
+                        <span class="emoji" data-emoji="😈">😈</span>
+                        <span class="emoji" data-emoji="👿">👿</span>
+                        <span class="emoji" data-emoji="👻">👻</span>
+                        <span class="emoji" data-emoji="💀">💀</span>
+                        <span class="emoji" data-emoji="👽">👽</span>
+                        <span class="emoji" data-emoji="🤖">🤖</span>
+                        <span class="emoji" data-emoji="🎃">🎃</span>
+                        <span class="emoji" data-emoji="😺">😺</span>
+                        <span class="emoji" data-emoji="😸">😸</span>
+                        <span class="emoji" data-emoji="😻">😻</span>
+                        <span class="emoji" data-emoji="😼">😼</span>
+                        <span class="emoji" data-emoji="😽">😽</span>
+                        <span class="emoji" data-emoji="🙀">🙀</span>
+                        <span class="emoji" data-emoji="😿">😿</span>
+                        <span class="emoji" data-emoji="😾">😾</span>
+                    </div>
+                    <!-- <input type="text" id="messageInput" placeholder="Type a message..."> -->
+                    <label for="fileInput" class="file-label">
+                        <i class="fas fa-paperclip"></i>
+                    </label>
+                    <input type="file" id="fileInput" class="file-input">
+                    <button type="button" id="micButton" class="transcription-button">
+                        <span class="material-icons" style="font-size:17px;">record_voice_over</span>
+                    </button>
+                    <button id="sendMessageButton">Send</button>
+                    <div id="filePreviewContainer" style="display: none; padding-top: 10px;">
+                        <strong>Selected file:</strong>
+                        <div id="filePreview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="static/messenger.png" type="image/png">
+    <title>ChatSphere - Connect & Talk</title>
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, #1E1E2E, #4A90E2); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.login_container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 1s ease-out;
+    transition: transform 0.3s ease-in-out;
+}
+
+.login_container:hover {
+    transform: translateY(-10px);
+}
+.login_container p {
+    font-size: 18px;
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+input {
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #f7f7f7;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+input:focus {
+    outline: none;
+    border-color: #4A90E2;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    background-color: #ffffff;
+}
+button {
+    padding: 14px;
+    background-color: #4A90E2;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+    background-color: #4A90E2;
+    transform: scale(1.05);
+}
+p {
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+}
+
+a {
+    color: #4A90E2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #4A90E2;
+}
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+    display: none;
+}
+
+</style>
+<body>
+   
+    <div class="login_container">
+        <p>Sign-Up Page</p>
+
+           <section>
+            <form method="POST" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" name="username" id="username" class="form-control" required>
+                    <span id="usernameError" class="error">Username cannot be empty or should contain alphabet and numbers.</span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" name="password" id="password" class="form-control" required>
+                    <span id="passwordError" class="error">Password must contain at least one letter, one number, and one special character.</span>
+                </div>
+                <button type="submit" class="btn btn-custom">Sign up</button>
+            </form>
+            <br>
+
+        <p>Have an account? <a href="/login_page">Login</a></p>
+    </section>
+    </div>
+
+    <script>   
+        function validateForm() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            let isValid = true;
+    
+            const usernamePattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]+$/;
+            if (username.trim() === "" || !usernamePattern.test(username)) {
+                document.getElementById("usernameError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("usernameError").style.display = "none";
+            }
+            const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/;
+            if (password.trim() === "" || !passwordPattern.test(password)) {
+                document.getElementById("passwordError").style.display = "block";
+                isValid = false;
+            } else {
+                document.getElementById("passwordError").style.display = "none";
+            }
+    
+            return isValid;
+        }
+    </script>
+    
+
+</body>
+</html>

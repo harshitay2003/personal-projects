@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Book Details</title>
+</head>
+<body>
+<h1>UPDATE BOOK DETAILS</h1>
+    <div id="DivOne">
+        <form action="update" method="post">
+            {% csrf_token %}
+            <h2><input required autofocus type="text" name="book_id" id="book_id" hidden value="{{id}}"></h2>
+            <h2>Title <input required autofocus type="text" name="book_title" id="book_title" value="{{book_title}}"></h2>
+            <h2>Author<input required type="text" name="book_author" value="{{book_author}}"></h2>
+            <h2>Genre<input required type="text" name="book_genre" value="{{book_genre}}"></h2>
+            <p>Please select status </p>
+            <label><input type="radio" name="book_status" value="available" {% if book_status %} checked {% endif %}> Available</label><br>
+            <label><input type="radio" name="book_status" value="unavailable" {% if not book_status %} checked {% endif %}>Unavailable</label><br>
+            
+           
+            <input type="submit" value="Update">
+    
+        </form>
+    </div>
+   
+</body>
+</html>

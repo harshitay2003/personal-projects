@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group">
+                    <a href="/book" class="list-group-item list-group-item-action">Book Management</a>
+                    <a href="/user" class="list-group-item list-group-item-action">User Management</a>
+                    <a href="/schedule" class="list-group-item list-group-item-action">Scheduling</a>
+                  <a href="/approveuser" class="list-group-item list-group-item-action">Approve User</a> 
+                    <!-- <a href="/notifications" class="list-group-item list-group-item-action">Notifications</a> -->
+                </div>
+            </div>
+            <div class="col-md-9">
+                <!-- Content will be loaded here based on selected option -->
+                <h1>Welcome to Admin Panel</h1>
+                <p>Select an option from the sidebar to get started.</p>
+                
+            </div>
+        </div>
+    </div>
+
+
+    <br>
+    <form action="/adminpanel">
+         <input type="Submit" value="Back">
+     </form>
+     <br>
+     <form action="/index">
+         <input type="Submit" value="home">
+     </form>
+     <br>
+</body>
+</html>

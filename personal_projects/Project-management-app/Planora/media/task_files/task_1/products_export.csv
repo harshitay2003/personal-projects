@@ -1,0 +1,82 @@
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Option1 Linked To,Option2 Name,Option2 Value,Option2 Linked To,Option3 Name,Option3 Value,Option3 Linked To,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Variant Barcode,Image Src,Image Position,Image Alt Text,Gift Card,SEO Title,SEO Description,Google Shopping / Google Product Category,Google Shopping / Gender,Google Shopping / Age Group,Google Shopping / MPN,Google Shopping / Condition,Google Shopping / Custom Product,Google Shopping / Custom Label 0,Google Shopping / Custom Label 1,Google Shopping / Custom Label 2,Google Shopping / Custom Label 3,Google Shopping / Custom Label 4,Variant Image,Variant Weight Unit,Variant Tax Code,Cost per item,Included / India,Price / India,Compare At Price / India,Included / International,Price / International,Compare At Price / International,Status
+antique-drawers,Antique Drawers,<p>Antique wooden chest of drawers</p>,Company 123,Uncategorized,Indoor,"Antique, Bedroom",true,Title,Default Title,,,,,,,,,0.0,shopify,51,deny,manual,1000.00,300.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/babys-room_925x_11b65e7e-424b-41a9-aedf-9d60a1f78926.jpg?v=1722423282,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+bedside-table,Bedside Table,<p>Wooden bedside table</p>,Company 123,Uncategorized,Indoor,"Bedroom, Wood",true,Title,Default Title,,,,,,,,,0.0,,-7,deny,manual,1200.00,85.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/dark-wall-bedside-table_925x_dca50696-33eb-44e8-86ec-97fa96b4daa7.jpg?v=1722423310,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+biodegradable-cardboard-pots,Biodegradable cardboard pots,<p>Biodegradable outdoor cardboard pots</p>,Rustic LTD,,Outdoor,"Garden, Plants",true,Title,Default Title,,,,,,,,,0.0,shopify,6,deny,manual,10.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/potted-seeds_925x_ec208cd0-e365-49cc-b0d0-51ad38788b62.jpg?v=1722423296,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+black-bean-bag,Black Beanbag,<p>Black leather beanbag</p>,Company 123,,Indoor,"Black, Leather",true,Title,Default Title,,,,,,,,,0.0,,5,deny,manual,69.99,80.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/comfortable-living-room-cat_925x_cdcc159a-049f-4dbd-9099-327278532e5a.jpg?v=1722423308,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+brown-throw-pillows,Brown Throw Pillows,<p>Stylish brown throw pillows</p>,Rustic LTD,,Indoor,Pillows,true,Title,Default Title,,,,,,,,,0.0,,4,deny,manual,19.99,25.99,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/bedroom-bed-with-brown-throw-pillows_925x_213c04ed-bbf9-40aa-94b7-e395c119ba07.jpg?v=1722423289,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+clay-plant-pot,Clay Plant Pot,<p>Classic blown clay pot for plants</p>,Company 123,,Outdoor,"Plants, Pot",true,Size,Regular,,,,,,,,,0.0,,0,deny,manual,9.99,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/single-sprout-in-a-pot_925x_85077bea-b921-467d-b53f-1e14162be645.jpg?v=1722423276,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+clay-plant-pot,,,,,,,,,Large,,,,,,,,,0.0,,3,deny,manual,15.99,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/pot-with-a-single-sprout_925x_eac684d7-345e-44fe-894d-60d725765a73.jpg?v=1722423276,,"",,,,,,,,,,,,,,,,kg,,,,,,,,,
+copper-light,Copper Light,<p>Stylish copper bedside light</p>,Company 123,Uncategorized,Indoor,"Bedroom, Copper",true,Title,Default Title,,,,,,,,,0.0,,0,deny,manual,60.00,75.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/copper-light-in-bedroom_925x_262d1eb3-7c9c-49af-a71a-5cb7586beac3.jpg?v=1722423278,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+cream-sofa,Cream Sofa,<p>Comfortable cream sofa with wooden base</p>,Company 123,Uncategorized,Indoor,"Couch, Wood",true,Title,Default Title,,,,,,,,,0.0,,-5,deny,manual,900.00,750.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/condominium-interior-livingroom_925x_a3d2dbfc-6904-4c59-a46d-8ce0317db126.jpg?v=1722423280,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+custom-product-10,custom product 10,false,HARSHITA-BYOB,,"","Beanies, Gloves",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,0.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/7ded5f9469c6c291935a3eaba38beec2.jpg?v=1731324473,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+gardening-hand-trowel,Gardening hand trowel,<p>Metal gardening hand trowel with wooden handle</p>,Rustic LTD,,Outdoor,Plants,true,Title,Default Title,,,,,,,,,0.0,,0,deny,manual,10.99,25.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/spring-gardening-set-up_925x_fb5019a1-bae4-4f61-ae36-2d2adb5cc650.jpg?v=1722423294,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+grey-sofa,Grey Sofa,<p>Large four seater grey sofa</p>,Rustic LTD,,Indoor,Sofa,true,Title,Default Title,,,,,,,,,0.0,,4,deny,manual,29.99,35.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/large-grey-sofa-by-brick-wall_925x_424e4c6f-0be5-4709-b092-f07ca6294ec9.jpg?v=1722423298,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+hamper-1,hamper 1,"<p></p><p>Looking for the perfect gift for Rose Day or a special occasion? Our Mix Rose Bouquet is a gorgeous blend of vibrant and romantic roses that will melt her heart.<br>
+<br>Whether you're looking to surprise your girlfriend or express your love for someone special, this bouquet is the perfect choice. With our easy online flower delivery, you can send this stunning gift right to her doorstep. Make her day unforgettable with our Mix Rose Bouquet.<br>
+<br><b>Product Details:</b><br>
+</p><ul>30 Red Roses<br>
+</ul>
+<ul>30 White Roses<br>
+</ul>
+<ul>2 White Wrapping&amp; Red Ribbon<br>
+</ul>
+<b>Care Instructions:</b><br>
+<ul>Trim the stems and add water upon receiving the flowers.<br>
+</ul>
+<ul>Use a clean glass vase and fill it with clean water.<br>
+</ul>
+<ul>Cut 1-2 inches of the stems at a 45-degree angle.<br>
+</ul><ul>Remove submerged leaves, but keep some along the stem length.<br>
+</ul>
+<ul>Check and replenish the water level every day.<br>
+</ul>
+<ul>Keep flowers away from direct sunlight and excessive heat.<br>
+</ul>
+<ul>Mist the flowers with water daily.<br>
+</ul>
+<ul>Enjoy your flowers!<br>
+</ul>
+These simple steps will help ensure that your flowers stay fresh and beautiful for longer.",HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,1200.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/29181images_643acaec-07a3-4590-b424-0b751817314e.jpg?v=1725280355,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+hamper-2,hamper 2,"<p></p><p>Looking for the perfect gift for Rose Day or a special occasion? Our Mix Rose Bouquet is a gorgeous blend of vibrant and romantic roses that will melt her heart.<br>
+<br>Whether you're looking to surprise your girlfriend or express your love for someone special, this bouquet is the perfect choice. With our easy online flower delivery, you can send this stunning gift right to her doorstep. Make her day unforgettable with our Mix Rose Bouquet.<br>
+<br><b>Product Details:</b><br>
+30 Red Roses<br>
+30 White Roses<br>
+2 White Wrapping&amp; Red Ribbon<br>
+<b>Care Instructions:</b><br>
+Trim the stems and add water upon receiving the flowers.<br>
+Use a clean glass vase and fill it with clean water.<br>
+Cut 1-2 inches of the stems at a 45-degree angle.<br>
+Remove submerged leaves, but keep some along the stem length.<br>
+Check and replenish the water level every day.<br>
+Keep flowers away from direct sunlight and excessive heat.<br>
+Mist the flowers with water daily.<br>
+Enjoy your flowers!<br>
+These simple steps will help ensure that your flowers stay fresh and beautiful for longer.</p>",HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,1500.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/20606download_1_d6d3cf32-e616-4520-a839-da59bbe89cff.jpg?v=1725275427,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+knitted-throw-pillows,Knitted Throw Pillows,<p>Homemade knitted throw pillows in a variety of colors</p>,Home Sweet Home,,Indoor,Pillows,true,Title,Default Title,,,,,,,,,0.0,,1,deny,manual,19.99,25.99,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/yellow-sofa-with-throw-pillows_925x_b3234c67-59fd-4474-81b7-1971cf596c63.jpg?v=1722423305,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+pack-of-five,pack of five,pack of five description,HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,-1,deny,manual,1550.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/39293download_946478f9-3e46-4794-ad00-08580ce772d5.jpg?v=1725370408,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+pack-of-four,pack of four,pack of four description,HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,12000.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/16363download_1_ba73bfcf-4aa2-41f5-857d-c23e405ac7a7.jpg?v=1725339805,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+pack-of-three,pack of three,pack of three description,HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,1270.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/46509images_f9d8482e-2575-4ce2-ae48-b91cc29883af.jpg?v=1725259109,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+pink-armchair,Pink Armchair,<p>Stylish pink armchair</p>,Company 123,,Indoor,Chair,true,Title,Default Title,,,,,,,,,0.0,,-1,deny,manual,750.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/soft-pink-cushioned-armchair-in-stately-salon_925x_c7a5b9a0-05b0-4c37-bebb-95bc25ea91b5.jpg?v=1722423285,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+rakshabandhan-hamper,Rakshabandhan hamper,"<p>This Gift Hamper for Sister includes:
+<br>Pink Wooden box
+<br>Rose face wash
+<br>Lavender Bodywash
+<br>Happy rakhi soap
+<br>Heart shape soap
+<br>Ice-cream scoop soap
+<br>Nykaa Face Sheet Mask
+<br.personalized messages>Floral Decoration</br.personalized></p>",HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,-1,deny,manual,3850.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/26245download_3_ae0cc4e3-d668-4b4d-878a-7010a60d4cc6.jpg?v=1725340308,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+test-bundle,Test bundle,,HARSHITA-BYOB,,"","",false,Title,Default Title,,,,,,,,,0.0,shopify,6,deny,manual,2210.00,,true,true,,,,,false,,,,,,,,,,,,,,,kg,,,true,,,true,,,draft
+test-bundle-3,Test Bundle 2,,HARSHITA-BYOB,,"","",false,Title,Default Title,,,,,,,,,0.0,,0,deny,manual,940.98,,true,true,,,,,false,,,,,,,,,,,,,,,kg,,,true,,,true,,,draft
+test-bundle-2,Test Bundle-2,,HARSHITA-BYOB,,"","",false,Title,Default Title,,,,,,,,,0.0,,0,deny,manual,13569.99,,true,true,,,,,false,,,,,,,,,,,,,,,kg,,,true,,,true,,,draft
+test-product,test product,test dedscription,HARSHITA-BYOB,,"","",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,0.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/ff8f7a7c844b38b9c0a03cba839e9b49.jpg?v=1731316341,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+test-product-1,test product,"",HARSHITA-BYOB,,"","Goggles, nitin",true,Title,Default Title,,,,,,,,"",0.0,,0,deny,manual,0.00,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/7ded5f9469c6c291935a3eaba38beec2_8c3744cf-266a-4f17-98d0-ead4571d12d1.jpg?v=1731328135,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+vanilla-candle,Vanilla candle,<p>Vanilla scent candle in jar</p>,Home Sweet Home,,Indoor,Candle,true,Title,Default Title,,,,,,,,,0.0,,4,deny,manual,15.99,30.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/diy-organic-candle_925x_cf8b2a9a-a042-4023-8014-c133a744bb2d.jpg?v=1722423307,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+white-bed-clothes,White Bed Clothes,<p>Sleek white bed clothes</p>,Company 123,,Indoor,Bed,true,Title,Default Title,,,,,,,,,0.0,,1,deny,manual,29.99,35.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/bright-hotel-room-bed_925x_9e9ecf5f-d0d1-45a3-adaf-6a2f8f1befc6.jpg?v=1722423283,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+white-ceramic-pot,White Ceramic Pot,<p>Homemade white ceramic flower pot</p>,Rustic LTD,,Indoor,"Plants, Pot",true,Title,Default Title,,,,,,,,,0.0,,-1,deny,manual,15.99,30.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/house-plant-in-white-pot_925x_70023f86-f734-450b-a4e3-f3a1a2bcb920.jpg?v=1722423290,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+wooden-fence,Wooden Fence,<p>Wooden garden fence</p>,Rustic LTD,,Outdoor,"Garden, Wood",true,Title,Default Title,,,,,,,,,0.0,,4,deny,manual,200.00,300.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/picket-fence-flowers_925x_a6201ff0-0c58-48ac-b203-1fa1848c26cc.jpg?v=1722423301,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+wooden-outdoor-slats,Wooden outdoor slats,<p>Wooden outdoor fencing slats</p>,Rustic LTD,,Outdoor,"Garden, Wood",true,Title,Default Title,,,,,,,,,0.0,,0,deny,manual,25.99,35.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/house-plant-on-wooden-slat-wall_925x_f960c30a-f069-4ff9-a941-17d00c20c658.jpg?v=1722423299,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+wooden-outdoor-table,Wooden Outdoor Table,<p>Chic wooden outdoor garden table</p>,Rustic LTD,,Outdoor,"Garden, Wood",true,Title,Default Title,,,,,,,,,0.0,,2,deny,manual,99.99,,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/cafe-patio_925x_7dc473c6-2c02-4849-bd73-d1560926c1ca.jpg?v=1722423287,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+yellow-sofa,Yellow Sofa,<p>Two seater yellow sofa with wooden legs</p>,Home Sweet Home,,Indoor,Sofa,true,Title,Default Title,,,,,,,,,0.0,,4,deny,manual,99.99,150.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/yellow-couch-by-black-and-white-mural_925x_b3bdd319-a0b2-4857-a6ee-dc27a508f466.jpg?v=1722423303,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active
+yellow-watering-can,Yellow watering can,<p>Vintage vibrant watering can</p>,Rustic LTD,,Outdoor,Plants,true,Title,Default Title,,,,,,,,,0.0,,2,deny,manual,40.99,50.00,true,true,,https://cdn.shopify.com/s/files/1/0587/3369/0946/files/flowers-in-yellow-watering-can_925x_e6731e91-b4eb-46f8-9021-95cfdb92967f.jpg?v=1722423292,,"",false,,,,,,,,,,,,,,,kg,,,true,,,true,,,active

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Book</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid #333;
+            background-color: #333;
+            color: #fff;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #555;
+        }
+
+        input[type="Submit"] {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="Submit"]:hover {
+            background-color: #555;
+        }
+    </style>
+</head> path('dashboard/', views.dashboard, name='dashboard'),
+    <h2>Show All Books</h2>
+    <div id="OneDiv">
+        <table>
+            <thead>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </thead>
+            {% for d in data %}
+                <tr>
+                    <td>{{ d.book_title }}</td>
+                    <td>{{ d.book_author }}</td>
+                    <td>{{ d.book_genre }}</td>
+                    <td>{{ d.book_status }}</td>
+                    <td>
+                        <a href="/update?id={{ d.id }}">Update</a>
+                        <a href="/delete?id={{ d.id }}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <form action="/addbook">
+            <input type="Submit" value="Add Book">
+        </form><br>
+        <form action="/adminpanel">
+            <input type="Submit" value="Back">
+        </form>
+    </div>
+</body>
+</html>

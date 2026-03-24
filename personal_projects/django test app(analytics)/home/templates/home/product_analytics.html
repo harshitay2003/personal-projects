@@ -1,0 +1,273 @@
+
+<html>
+
+<head>
+  <title>Shopify Django App</title>
+  <script src="https://unpkg.com/@shopify/app-bridge"></script>
+  <script src="https://unpkg.com/@shopify/app-bridge-utils"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@shopify/app-bridge@latest/umd/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@shopify/app-bridge-utils@latest/umd/index.js"></script>
+ 
+ <link rel="stylesheet"  href="https://unpkg.com/@shopify/polaris@13.0.0/build/esm/styles.css"/> 
+
+  
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+    integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+
+    // APP BRIDGE INTITIALIZATION START
+  
+    var AppBridge = window['app-bridge'];
+    var utils = window['app-bridge-utils']; 
+    var createApp = AppBridge.default;
+    if (typeof (document.location.ancestorOrigins[0]) == "undefined")
+      var merchantShop = "{{ shop_origin }}";
+    else
+      var merchantShop = document.location.ancestorOrigins[0];
+    if (merchantShop.includes("myshopify.com"))
+      var shopAppBridgeHost = merchantShop.replace("https://", "") + "/admin";
+    else
+      var shopAppBridgeHost = "admin.shopify.com/store/" + merchantShop.replace("https://", "").split(".")[0];
+    var app = createApp({
+      apiKey: '{{ api_key }}',
+      host: btoa(shopAppBridgeHost),
+      forceRedirect: true,
+    });
+    var actions = AppBridge.actions;
+
+    // APP BRIDGE INTITIALIZATION END
+
+    // APP BRIDGE ALL ACTIONS INITIALIZE START
+
+    var AuthCode = actions.AuthCode,
+      Button = actions.Button,
+      ButtonGroup = actions.ButtonGroup,
+      Scanner = actions.Scanner,
+      Cart = actions.Cart,
+      Client = actions.Client,
+      Flash = actions.Flash,
+      Features = actions.Features,
+      FeedbackModal = actions.FeedbackModal,
+      Fullscreen = actions.Fullscreen,
+      Toast = actions.Toast,
+      History = actions.History,
+      LeaveConfirmation = actions.LeaveConfirmation,
+      Loading = actions.Loading,
+      Modal = actions.Modal,
+      ModalContent = actions.ModalContent,
+      Print = actions.Print,
+      Redirect = actions.Redirect,
+      ResourcePicker = actions.ResourcePicker,
+      SessionToken = actions.SessionToken,
+      TitleBar = actions.TitleBar,
+      MarketingExternalActivityTopBar = actions.MarketingExternalActivityTopBar,
+      ContextualSaveBar = actions.ContextualSaveBar,
+      Share = actions.Share,
+      NavigationMenu = actions.NavigationMenu,
+      ChannelMenu = actions.ChannelMenu,
+      AppLink = actions.AppLink,
+      Pos = actions.Pos,
+      Performance = actions.Performance,
+      isAppBridgeAction = actions.isAppBridgeAction,
+      Group = actions.Group,
+      ComponentType = actions.ComponentType;
+
+    // APP BRIDGE ALL ACTIONS INITIALIZE END
+
+    // APP UTILS ALL ACTIONS INITIALIZE START
+
+    var setupModalAutoSizing = utils.setupModalAutoSizing,
+      createMutationObserver = utils.createMutationObserver,
+      isMobile = utils.isMobile,
+      isShopifyMobile = utils.isShopifyMobile,
+      isShopifyPOS = utils.isShopifyPOS,
+      isShopifyPing = utils.isShopifyPing,
+      getSessionToken = utils.getSessionToken,
+      authenticatedFetch = utils.authenticatedFetch,
+      getAuthorizationCodePayload = utils.getAuthorizationCodePayload,
+      userAuthorizedFetch = utils.userAuthorizedFetch;
+
+    // APP UTILS ALL ACTIONS INITIALIZE END
+
+    // SESSION TOKENS INTEGRATION START
+    var SESSION_TOKEN_REFRESH_INTERVAL = 2000;
+    var LOAD_EVENT = 'DOMContentLoaded';
+    document.addEventListener(LOAD_EVENT, (event) => {
+      setSessToken(app);
+      keepRetrievingSessToken(app);
+    });
+    async function setSessToken(app) {
+      window.sessionToken = await utils.getSessionToken(app);
+
+    }
+
+    function keepRetrievingSessToken(app) {
+      setInterval(() => {
+        setSessToken(app);
+      }, SESSION_TOKEN_REFRESH_INTERVAL);
+    }
+    // SESSION TOKENS INTEGRATION END
+
+    // COMMON PAGE FUNCTIONS START
+
+    const loading = Loading.create(app);
+    const toastOptions = {
+      message: 'MSG',
+      duration: 3000
+    };
+    const toastNotice = Toast.create(app, toastOptions);
+    ShopifyFuncs = function () {
+      this.flashError = function (msg) {
+        toastNotice.set({
+          message: msg,
+          isError: true
+        });
+        toastNotice.dispatch(Toast.Action.SHOW);
+      }
+      this.flashNotice = function (msg) {
+        toastNotice.set({
+          message: msg,
+          isError: false
+        });
+        toastNotice.dispatch(Toast.Action.SHOW);
+      }
+      this.Bar = {
+        loadingOn: function () {
+          loading.dispatch(Loading.Action.START);
+        },
+        loadingOff: function () {
+          loading.dispatch(Loading.Action.STOP);
+        }
+      };
+    }
+    var ShopifyApp = new ShopifyFuncs();
+
+    // COMMON PAGE FUNCTIONS END
+
+    // TITLEBAR BUTTONS AND NAVIGATION START
+
+    const redirect = Redirect.create(app);
+    const ziplTitleBar = TitleBar.create(app, {});
+
+   const OrdersLink = AppLink.create(app, {
+      label: 'Plan',
+      destination: '/show_plan',
+    });
+    const CheckoutLink = AppLink.create(app, {
+      label: 'Checkout',
+      destination: '/checkout',
+    }); 
+    const HelpLink = AppLink.create(app, {
+      label: 'Help',
+      destination: '/help',
+    }); 
+    const hamperlink = AppLink.create(app, {
+      label: 'Curated_hamper',
+      destination: '/curated_hamper',
+    }); 
+
+    var currentPath = '/';
+    var navLinks = [OrdersLink,CheckoutLink,HelpLink,hamperlink];
+    var navLinksPath = ['/show_plan/', '/help', '/checkout','/curated_hamper'];
+    var activePage = (navLinksPath.indexOf(currentPath) == -1) ? undefined : navLinks[navLinksPath.indexOf(currentPath)];
+    const installationMenu = NavigationMenu.create(app, {
+      items: navLinks,
+      active: activePage
+    });
+
+    // TITLEBAR BUTTONS AND NAVIGATION END
+
+
+    var shopifyAuthenticatedFetch = utils.authenticatedFetch(app);
+
+    function getProducts() {
+      shopifyAuthenticatedFetch('/api/products').then(async (res) => {
+        var products = (await res.json())['products'];
+        var productListElement = window.document.querySelector('#product-list');
+        for (var i = 0, len = products.length; i < len; i++) {
+          var newLi = document.createElement('li');
+          newLi.textContent = products[i]['title']
+          productListElement.appendChild(newLi);
+        }
+      });
+    }
+  </script>
+    <style>
+      body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f0f4f8;
+        color: #333;
+      }
+  
+      h1 {
+        color: #0073e6;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 2.5rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+  
+      img {
+        display: block;
+        margin: 0 auto 40px auto;
+        max-width: 90%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s;
+      }
+  
+      img:hover {
+        transform: scale(1.05);
+      }
+  
+      #product-list {
+        list-style-type: none;
+        padding: 0;
+        margin-top: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+  
+      #product-list li {
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+        transition: background-color 0.3s;
+      }
+  
+      #product-list li:hover {
+        background-color: #f9f9f9;
+      }
+  
+      #product-list li:last-child {
+        border-bottom: none;
+      }
+    </style>
+  
+</head>
+
+<body>
+
+
+    <div>
+    <h1>Product Analytics</h1>
+    <img src="{{ image_src }}" alt="Orders per Day">
+    
+    </div>
+    <div>
+      <h1>Product Analytics</h1>
+      <img src="{{ image_url }}" alt="Orders per Day">
+      </div>
+  
+
+</body>    
+ 
+</html>

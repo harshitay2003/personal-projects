@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Group Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #1E1E2E, #4A90E2); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .edit-group-profile-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+        .profile-picture-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .profile-picture {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ddd;
+        }
+        .upload-label {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #4A90E2;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-save {
+            width: 100%;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-save:hover {
+            background: #0056b3;
+        }
+        .member-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="edit-group-profile-container">
+        <h3 class="text-center">Edit Group Profile</h3>
+
+        <!-- Group Profile Picture -->
+        <div class="profile-picture-container">
+            <img id="group-profile-img" 
+                 src="{{ url_for('static', filename= group_data.group_picture.replace('static/', '')) if group_data.group_picture else url_for('static', filename='group_default.jpg') }}"
+                 alt="Group Profile Picture" class="profile-picture">
+            <input type="file" id="group-profile-photo" name="group_profile_photo" accept="image/*" style="display: none;">
+            <label for="group-profile-photo" class="upload-label">Change Group Profile Photo</label>
+        </div>
+
+        <!-- Group Edit Form -->
+        <form action="/update_group_profile" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Group Name:</label>
+                <input type="text" name="group_name" class="form-control" id="groupnameinput" value="{{ group_data.name }}" required>
+            </div>
+
+            <div id="members-list">
+                <h4>Group Members:</h4>
+                <!-- Example of a member entry -->
+                {% for member in members %}
+                <div class="member-entry">
+                    <span>{{ member.username }}</span>
+                    <button type="button" class="btn btn-danger remove-member" data-member-id="{{ member.id }}">-</button>
+                </div>
+                {% endfor %}
+            </div>
+            <h4>Add Existing Users:</h4>
+            <div id="all-users-list">
+                {% for user in users %}
+                <div class="user-entry">
+                    <input type="checkbox" name="user_ids" value="{{ user.id }}">
+                    <span>{{ user.username }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        
+            <button type="button" class="btn btn-primary" id="add-users">Add Selected Users</button>
+            <br>
+            <br>
+            <button type="submit" class="btn btn-save">Save Changes</button>
+        </form>
+            <!-- <button type="button" class="btn btn-primary" id="add-member">Add Member</button>
+            <br>
+            <br>
+
+            <button type="submit" class="btn btn-save">Save Changes</button>
+        </form> -->
+    </div>
+
+    <script>
+        const groups={{group_data|tojson|safe}}
+        console.log(groups)
+        document.getElementById('group-profile-photo').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+        
+            if (file) {
+                // Update image preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('group-profile-img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('add-users').addEventListener('click', function() {
+            const selectedUsers = [];
+            const checkboxes = document.querySelectorAll('#all-users-list input[type="checkbox"]:checked');
+
+            checkboxes.forEach(checkbox => {
+                selectedUsers.push({
+                    id: checkbox.value,
+                    username: checkbox.nextElementSibling.textContent // Get the username next to the checkbox
+                });
+            });
+
+            // Send selected users to the backend (you can use AJAX or modify the form)
+            console.log(selectedUsers); // For debugging, you can see the selected users in the console
+
+            // Optionally, you can add the selected users to the members list in the UI
+            const membersList = document.getElementById('members-list');
+            selectedUsers.forEach(user => {
+                const memberEntry = document.createElement('div');
+                memberEntry.classList.add('member-entry');
+                memberEntry.innerHTML = `
+                    <span>${user.username}</span>
+                    <button type="button" class="btn btn-danger remove-member" data-member-id="${user.id}">-</button>
+                `;
+                membersList.appendChild(memberEntry);
+            });
+            fetch('/update_members',{
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(selectedUsers)
+                })
+                .then(response => response.json())
+                .then(data => console.log(data))
+                .catch(error => console.error('Error:', error));
+                });
+        document.getElementById('members-list').addEventListener('click', function(event) {
+            if (event.target.classList.contains('remove-member')) {
+                event.target.parentElement.remove();
+            }
+        });
+    </script>
+</body>
+</html>

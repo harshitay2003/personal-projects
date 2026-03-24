@@ -1,0 +1,42 @@
+<!-- templates/reservations/unavailable_books.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unavailable Books</title>
+    <style>
+    </style>
+</head>
+<body>
+    <h1>Unavailable Books</h1>
+    <div id="DivOne">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                {% for book in unavailable_books %}
+                <tr>
+                    <td>{{ book.book_title }}</td>
+                    <td>{{ book.book_author }}</td>
+                    <td>{{ book.book_genre }}</td>
+                    <td>
+                        <form action="reserve_book/{{book.id}}" method="post">
+                            {% csrf_token %}
+                            <button type="submit">Reserve</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

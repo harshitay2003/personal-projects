@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <input type="text" id="searchInput" placeholder="Search...." oninput="search()">
+            <div class="col-md-3">
+                <div class="list-group">
+                   <!-- <a href="/search_books" class="list-group-item list-group-item-action">book browsing</a>-->
+                    <a href="/requests" class="list-group-item list-group-item-action">booking requests</a>
+                    <a href="/unavailable_books" class="list-group-item list-group-item-action">reservation</a>
+                    <a href="/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <!-- Content will be loaded here based on selected option -->
+                <h1>Welcome to User Panel</h1>
+                <p>Select an option from the sidebar to get started.</p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col" >Book Title</th>
+                            <th scope="col">book_author</th>
+                            <th scope="col">book_genre</th>
+                            <th scope="col">book_status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for  d in data %}
+                  
+                        <tr scope="row" class="studentRow" >
+                            <td>{{d.book_title}}</td>
+                            <td>{{d.book_author}}</td>
+                            <td>{{d.book_genre}}</td>
+                            <td>{{d.book_status}}</td>
+                            <td><a href="{% url 'issue_book' d.id %}">Issue Book</a></td>
+                        </tr>
+                  
+                        {% endfor %}
+                    </tbody>
+                  </table>
+            </div>
+        </div>
+    </div>
+    <script>
+       
+        function search() {
+       
+            var searchText = document.getElementById('searchInput').value.toLowerCase();
+            // Get all student rows
+            var studentRows = document.querySelectorAll('.studentRow');
+        
+            // Loop through each student row
+            studentRows.forEach(function(row) {
+                // Get student details from the row
+                var studentDetails = row.textContent.toLowerCase();
+                // Check if student details contain the search query
+                if (studentDetails.includes(searchText)) {
+                    // If it does, display the row
+                    row.style.display = 'table-row';
+                } else {
+                    // Otherwise, hide the row
+                    row.style.display = 'none';
+                }
+            });
+        }
+        </script>
+</body>
+</html>
